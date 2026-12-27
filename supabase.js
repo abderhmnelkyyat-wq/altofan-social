@@ -1,59 +1,65 @@
 // ==========================================================
-//  الطوفان سوشيال — إعدادات قاعدة البيانات
+//  الطوفان سوشيال — اتصال الموقع بالباك-إند
 // ==========================================================
+//  كان هنا إعداد Supabase. بقى الموقع بيتكلم مع الـWorker بتاع
+//  الطوفان مباشرة: https://altofan.abderhmnelkyyat.workers.dev
 //
-//  لحد ما تحط البيانات هنا، الموقع بيشتغل عادي:
-//  تسجيل الدخول ولوحة التحكم بيبقوا مخفيين، ومفيش أي محاولة
-//  اتصال بأي سيرفر. مفيش أخطاء ومفيش حاجات شكلها شغالة وهي مش شغالة.
-//
-//  أول ما تجهّز المشروع الجديد على supabase.com:
-//    1. افتح المشروع → Settings → API
-//    2. خُد Project URL وحطه في url تحت
-//    3. خُد الـ anon / publishable key وحطه في key تحت
-//    4. نفّذ ملف supabase-schema.sql في SQL Editor (مرة واحدة)
-//
-//  مثال:
-//    url: "https://abcdefghijklm.supabase.co",
-//    key: "eyJhbGciOiJIUzI1NiIsInR5cCI6..."
-//
-//  ملاحظة: الـ anon key مش سر، هو مصمم يبقى في المتصفح.
-//  الأمان الحقيقي بييجي من صلاحيات الجداول (RLS) اللي في
-//  supabase-schema.sql — مش من إخفاء المفتاح.
+//  تسجيل الدخول بيشتغل بحسابات حقيقية محفوظة في قاعدة بيانات
+//  الـWorker، والجلسة بتفضل محفوظة على الجهاز (localStorage)
+//  لحد ما العميل يعمل خروج أو تنتهي مدة الجلسة (30 يوم).
 // ==========================================================
 
-const ALTOFAN_SUPABASE = {
-  url: "",
-  key: ""
+const ALTOFAN_API = {
+  base: "https://altofan.abderhmnelkyyat.workers.dev"
 };
 
-// هل البيانات اتحطت؟
-const ALTOFAN_DB_READY = Boolean(
-  ALTOFAN_SUPABASE.url.trim() && ALTOFAN_SUPABASE.key.trim()
-);
+// الاتصال جاهز — مفيش أي إعداد مطلوب من صاحب الموقع.
+const ALTOFAN_DB_READY = true;
 
-let supabaseClient = null;
-let supabaseLoading = null;
+const ALTOFAN_TOKEN_KEY = "altofan_token";
 
-// بنحمّل مكتبة Supabase وقت الحاجة بس،
-// عشان الصفحة متعملش أي طلب شبكة وهي مش متوصّلة.
-function getSupabaseClient() {
-  if (!ALTOFAN_DB_READY) {
-    return Promise.reject(new Error("قاعدة البيانات مش متوصّلة"));
+function altofanToken() {
+  try {
+    return localStorage.getItem(ALTOFAN_TOKEN_KEY) || "";
+  } catch (error) {
+    return "";
   }
+}
 
-  if (supabaseClient) return Promise.resolve(supabaseClient);
+function altofanSetToken(token) {
+  try {
+    if (token) localStorage.setItem(ALTOFAN_TOKEN_KEY, token);
+    else localStorage.removeItem(ALTOFAN_TOKEN_KEY);
+  } catch (error) {
+    /* التخزين مقفول في المتصفح — الجلسة هتفضل في الصفحة بس */
+  }
+}
 
-  if (!supabaseLoading) {
-    supabaseLoading = import(
-      "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm"
-    ).then((mod) => {
-      supabaseClient = mod.createClient(
-        ALTOFAN_SUPABASE.url.trim(),
-        ALTOFAN_SUPABASE.key.trim()
-      );
-      return supabaseClient;
+// نداء واحد للـAPI: بيرجّع { ok, status, data }
+async function altofanApi(path, options) {
+  options = options || {};
+
+  const headers = { "content-type": "application/json" };
+  const token = altofanToken();
+  if (token) headers.authorization = "Bearer " + token;
+
+  let response;
+  try {
+    response = await fetch(ALTOFAN_API.base + path, {
+      method: options.method || "GET",
+      headers,
+      body: options.body ? JSON.stringify(options.body) : undefined
     });
+  } catch (error) {
+    return { ok: false, status: 0, data: { message: "مش قادر أوصل للسيرفر. اتأكد من النت وجرّب تاني." } };
   }
 
-  return supabaseLoading;
+  let data = {};
+  try {
+    data = await response.json();
+  } catch (error) {
+    data = {};
+  }
+
+  return { ok: response.ok, status: response.status, data };
 }
