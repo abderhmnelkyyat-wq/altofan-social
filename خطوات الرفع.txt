@@ -1,7 +1,7 @@
 خطوات رفع الموقع على جيت هوب
 ============================
 
-1) افتح github.com وادخل على الريبو: altofansocial1
+1) افتح github.com وادخل على الريبو: altofan-social
 
 2) اضغط Add file ← Upload files.
 
@@ -14,7 +14,7 @@
    ← Branch: main ← Folder: / (root) ← Save.
 
 6) استنى دقيقة، وافتح:
-   https://abderhmnelkyyat-wq.github.io/altofansocial1/
+   https://abderhmnelkyyat-wq.github.io/altofan-social/
 
 ملاحظات
 -------
