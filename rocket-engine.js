@@ -247,7 +247,7 @@
       id: "app",
       icon: "📱",
       name: "تطبيقات أندرويد و PWA",
-      short: "تطبيق موبايل باسمك",
+      short: "تطبيق ويب بيتثبت على شاشة الموبايل",
       examples: [
         "تطبيق لمحل بقالة يطلب منه العميل ويوصله للبيت",
         "تطبيق تتبع مصاريفي اليومية بتقارير شهرية",
@@ -256,12 +256,12 @@
       fields: [
         {
           id: "platform",
-          label: "التطبيق على إيه؟",
+          label: "التطبيق يشتغل على إيه؟",
           type: "select",
           required: true,
           options: [
-            { value: "android", label: "أندرويد" },
-            { value: "pwa", label: "PWA (يفتح من المتصفح)" },
+            { value: "android", label: "أندرويد (يتثبت على الشاشة)" },
+            { value: "pwa", label: "من المتصفح على أي موبايل" },
             { value: "both", label: "الاتنين" }
           ]
         },
@@ -577,6 +577,7 @@
     var type = getType(state.type) || TYPES[0];
     var theme = getTheme(state.theme);
     var labels = type.labels(state);
+    var isApp = type.id === "app";
     var name = clean(state.name) || "مشروعي";
     var idea = String(state.idea || "").trim();
     var tagline = firstLine(idea, 140);
@@ -618,6 +619,7 @@
           '<div class="hero-actions">' +
             '<a class="btn btn-main" href="' + esc(waHref) + '" target="_blank" rel="noopener">' + esc(labels.cta) + "</a>" +
             (sectionOn("services") && items.length ? '<a class="btn btn-ghost" href="#services">شوف ' + esc(labels.itemsTitle) + "</a>" : "") +
+            (isApp ? '<button type="button" class="btn btn-ghost" data-install>ثبّت التطبيق</button>' : "") +
           "</div></div>" +
         '<div class="hero-card"><div class="big">' + esc(initials(name)) + "</div>" +
           "<b>" + esc(name) + "</b><span>" + esc(labels.kicker) + "</span></div>" +
@@ -727,11 +729,154 @@
 
     var footer =
       "<footer><div class=\"wrap\">© " + year + " <b>" + esc(name) + "</b> — كل الحقوق محفوظة" +
+        (isApp ? '<div style="margin-top:6px;font-size:12px">تطبيق ويب — بيتثبت على شاشة الموبايل من المتصفح</div>' : "") +
         '<div style="margin-top:6px;font-size:12px">اتعمل بـ <b>صاروخ الطوفان</b> من الطوفان سوشيال</div>' +
       "</div></footer>";
 
     var floatBtn =
       '<a class="float" href="' + esc(waHref) + '" target="_blank" rel="noopener" aria-label="واتساب">' + whatsappIcon() + "</a>";
+
+    // ---- بيئة الأندرويد: تطبيق ويب (PWA) بيتثبت على الشاشة ----
+    //  ملاحظة صريحة: ده تطبيق ويب، مش ملف APK ومش على Play Store.
+    //  التثبيت والتشغيل أوفلاين بيشتغلوا لما الملف يترفع على دومين HTTPS
+    //  ومعه ملف sw.js (الكود بتاعه مكتوب تحت في تعليق).
+    var pwaHead = "";
+    var pwaScript = "";
+
+    if (isApp) {
+      pwaHead = [
+        '<meta name="theme-color" content="' + theme.accent + '">',
+        '<meta name="mobile-web-app-capable" content="yes">',
+        '<meta name="apple-mobile-web-app-capable" content="yes">',
+        '<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">',
+        '<meta name="apple-mobile-web-app-title" content="' + esc(name) + '">',
+        '<link rel="manifest" id="pwa-manifest">',
+        '<link rel="apple-touch-icon" id="pwa-apple-icon">'
+      ].join("\n");
+
+      pwaScript = [
+        "<script>",
+        "(function () {",
+        '  var PWA = {',
+        '    name: ' + JSON.stringify(name) + ",",
+        '    short: ' + JSON.stringify(clean(name).slice(0, 12)) + ",",
+        '    desc: ' + JSON.stringify(tagline || name) + ",",
+        '    accent: ' + JSON.stringify(theme.accent) + ",",
+        '    accent2: ' + JSON.stringify(theme.accent2) + ",",
+        '    bg: ' + JSON.stringify(theme.bg) + ",",
+        '    mono: ' + JSON.stringify(initials(name)) + "",
+        "  };",
+        "",
+        "  // أيقونة التطبيق بتترسم هنا على طول (مفيش ملفات خارجية)",
+        "  function icon(size) {",
+        '    var c = document.createElement("canvas");',
+        "    c.width = c.height = size;",
+        '    var g = c.getContext("2d");',
+        "    var grad = g.createLinearGradient(0, 0, size, size);",
+        "    grad.addColorStop(0, PWA.accent);",
+        "    grad.addColorStop(1, PWA.accent2);",
+        "    g.fillStyle = grad;",
+        "    g.fillRect(0, 0, size, size);",
+        '    g.fillStyle = "#fff";',
+        '    g.font = "bold " + Math.round(size * 0.36) + "px Arial, Tahoma, sans-serif";',
+        '    g.textAlign = "center";',
+        '    g.textBaseline = "middle";',
+        "    g.fillText(PWA.mono, size / 2, size / 2 + size * 0.02);",
+        '    return c.toDataURL("image/png");',
+        "  }",
+        "",
+        "  var icon192 = icon(192);",
+        "  var icon512 = icon(512);",
+        "",
+        "  var manifest = {",
+        "    name: PWA.name,",
+        "    short_name: PWA.short,",
+        "    description: PWA.desc,",
+        '    start_url: "./",',
+        '    scope: "./",',
+        '    display: "standalone",',
+        '    orientation: "portrait",',
+        "    background_color: PWA.bg,",
+        "    theme_color: PWA.accent,",
+        '    lang: "ar",',
+        '    dir: "rtl",',
+        "    icons: [",
+        '      { src: icon192, sizes: "192x192", type: "image/png", purpose: "any" },',
+        '      { src: icon512, sizes: "512x512", type: "image/png", purpose: "any maskable" }',
+        "    ]",
+        "  };",
+        "",
+        "  try {",
+        '    var link = document.getElementById("pwa-manifest");',
+        '    link.href = URL.createObjectURL(new Blob([JSON.stringify(manifest)], { type: "application/manifest+json" }));',
+        '    var apple = document.getElementById("pwa-apple-icon");',
+        "    if (apple) apple.href = icon192;",
+        "  } catch (e) {}",
+        "",
+        "  // زرار التثبيت",
+        '  var installBtns = document.querySelectorAll("[data-install]");',
+        "  var promptEvent = null;",
+        "",
+        '  window.addEventListener("beforeinstallprompt", function (event) {',
+        "    event.preventDefault();",
+        "    promptEvent = event;",
+        "  });",
+        "",
+        "  Array.prototype.forEach.call(installBtns, function (btn) {",
+        '    btn.addEventListener("click", function () {',
+        "      if (promptEvent) {",
+        "        promptEvent.prompt();",
+        "        promptEvent = null;",
+        "        return;",
+        "      }",
+        "      var inFrame = false;",
+        "      try { inFrame = window.parent !== window; } catch (e) { inFrame = true; }",
+        "      if (inFrame) {",
+        '        btn.textContent = "التثبيت بيتفعّل بعد ما المشروع يترفع على دومين";',
+        "      } else {",
+        '        btn.textContent = "افتح المشروع من كروم على الموبايل واضغط تثبيت";',
+        "      }",
+        "    });",
+        "  });",
+        "",
+        "  // سيرفس وركر: بيشتغل لما المشروع يترفع على دومين HTTPS ومعاه ملف sw.js",
+        "  var hosted = false;",
+        '  try { hosted = !window.frameElement && /^https?:$/.test(location.protocol); } catch (e) { hosted = false; }',
+        '  if ("serviceWorker" in navigator && hosted) {',
+        '    fetch("sw.js", { method: "HEAD" })',
+        '      .then(function (r) { if (r.ok) return navigator.serviceWorker.register("sw.js"); })',
+        '      .catch(function () {});',
+        "  }",
+        "})();",
+        "<\/script>",
+        "",
+        "<!-- ============================================================",
+        "     لما ترفع المشروع على دومين، اعمل ملف اسمه sw.js جنبه بالكود ده",
+        "     عشان التطبيق يشتغل أوفلاين بعد أول زيارة:",
+        "",
+        "     var CACHE = 'app-v1';",
+        "     self.addEventListener('install', function (e) {",
+        "       e.waitUntil(caches.open(CACHE).then(function (c) { return c.addAll(['./']); }));",
+        "       self.skipWaiting();",
+        "     });",
+        "     self.addEventListener('activate', function (e) {",
+        "       e.waitUntil(caches.keys().then(function (keys) {",
+        "         return Promise.all(keys.filter(function (k) { return k !== CACHE; })",
+        "           .map(function (k) { return caches.delete(k); }));",
+        "       }));",
+        "       self.clients.claim();",
+        "     });",
+        "     self.addEventListener('fetch', function (e) {",
+        "       if (e.request.method !== 'GET') return;",
+        "       e.respondWith(fetch(e.request)",
+        "         .then(function (r) { var copy = r.clone();",
+        "           caches.open(CACHE).then(function (c) { c.put(e.request, copy); });",
+        "           return r; })",
+        "         .catch(function () { return caches.match(e.request); }));",
+        "     });",
+        "     ============================================================ -->"
+      ].join("\n");
+    }
 
     return [
       "<!DOCTYPE html>",
@@ -741,6 +886,7 @@
       '<meta name="viewport" content="width=device-width, initial-scale=1.0">',
       "<title>" + esc(name) + " | " + esc(labels.kicker) + "</title>",
       '<meta name="description" content="' + esc(tagline || name) + '">',
+      pwaHead,
       "<style>",
       siteCss(theme),
       "</style>",
@@ -758,6 +904,7 @@
       "</main>",
       footer,
       floatBtn,
+      pwaScript,
       "</body>",
       "</html>"
     ].join("\n");

@@ -405,9 +405,18 @@
 
     var html = E.buildSiteHtml(state);
     var price = E.priceFor(state);
+    var previewHtml = withMonitor(html);
 
     $("rk-result-name").textContent = state.name;
-    $("rk-preview").srcdoc = html;
+    $("rk-preview").srcdoc = previewHtml;
+
+    // بيئة الأندرويد: ملاحظة PWA بتظهر لنوع التطبيقات بس
+    $("rk-pwa-note").hidden = state.type !== "app";
+
+    // كل معاينة جديدة بتبدأ بكونسول نضيف ونتيجة اختبار فاضية
+    clearConsole();
+    $("rk-test-results").hidden = true;
+    $("rk-test-results").innerHTML = "";
 
     $("rk-price-text").textContent = price.text || "بيتحدد بعد المراجعة";
     $("rk-price-note").textContent = price.note || "";
@@ -418,7 +427,7 @@
     $("rk-sent").hidden = true;
 
     if (previewUrl) URL.revokeObjectURL(previewUrl);
-    previewUrl = URL.createObjectURL(new Blob([html], { type: "text/html" }));
+    previewUrl = URL.createObjectURL(new Blob([previewHtml], { type: "text/html" }));
 
     showStep(4);
   }
@@ -459,6 +468,210 @@
 
     showStep(1);
     $("rk-idea").focus();
+  }
+
+  // ----------------------------------------------------------
+  //  بيئة التجربة وتصحيح الأخطاء
+  // ----------------------------------------------------------
+
+  // بنحقن مراقب صغير جوه المعاينة بس، بيلقط أي خطأ في الصفحة المولّدة
+  // ويبعته للصفحة الأم. في الملف النهائي اللي بيتسلّم مفيش أي حاجة من دي.
+  function withMonitor(html) {
+    var monitor =
+      "<script>(function(){" +
+      "function send(t){try{parent.postMessage({__rocketPreview:1,text:String(t)},'*');}catch(e){}}" +
+      "window.addEventListener('error',function(e){" +
+      "send((e.message||'خطأ في الصفحة')+(e.lineno?' — سطر '+e.lineno:''));});" +
+      "window.addEventListener('unhandledrejection',function(e){" +
+      "var r=e.reason;send('وعد فشل: '+((r&&r.message)||r));});" +
+      "var ce=console.error;" +
+      "console.error=function(){send(Array.prototype.slice.call(arguments).join(' '));ce.apply(console,arguments);};" +
+      "})();<\/script>";
+
+    if (html.indexOf("<head>") !== -1) {
+      return html.replace("<head>", "<head>\n" + monitor);
+    }
+    return monitor + html;
+  }
+
+  function clearConsole() {
+    var list = $("rk-console-list");
+    if (list) list.innerHTML = "";
+    var empty = $("rk-console-empty");
+    if (empty) empty.hidden = false;
+  }
+
+  function addConsoleLine(text) {
+    var list = $("rk-console-list");
+    var empty = $("rk-console-empty");
+    if (!list) return;
+
+    if (list.children.length >= 30) {
+      list.removeChild(list.firstChild);
+    }
+
+    var item = document.createElement("li");
+    var stamp = new Date().toLocaleTimeString("ar-EG", { hour: "2-digit", minute: "2-digit" });
+    item.textContent = stamp + " — " + text;
+    list.appendChild(item);
+    if (empty) empty.hidden = true;
+    list.scrollTop = list.scrollHeight;
+  }
+
+  function runTests() {
+    var frame = $("rk-preview");
+    var doc = null;
+
+    try {
+      doc = frame.contentDocument;
+    } catch (error) {
+      doc = null;
+    }
+
+    if (!doc || !doc.body) {
+      addConsoleLine("المعاينة لسه بتحمّل — استنى ثانية وجرب تاني.");
+      return;
+    }
+
+    var checks = [];
+    var add = function (ok, title, detail) {
+      checks.push({ ok: !!ok, title: title, detail: detail });
+    };
+
+    var bodyText = doc.body.innerText || "";
+
+    var title = (doc.title || "").trim();
+    add(title.length >= 4, "عنوان الصفحة",
+      title ? "العنوان اللي هيظهر في تاب المتصفح: " + title
+            : "مفيش عنوان للصفحة — ده اللي بيظهر في التاب وفي نتيجة جوجل.");
+
+    var meta = doc.querySelector('meta[name="description"]');
+    var desc = meta ? (meta.getAttribute("content") || "").trim() : "";
+    add(desc.length >= 20, "وصف الصفحة",
+      desc ? "الوصف موجود (" + desc.length + " حرف) وبيظهر في جوجل."
+           : "مفيش وصف للصفحة — ضيف سطر يشرح المشروع في جوجل.");
+
+    var root = doc.documentElement;
+    add(root.getAttribute("lang") === "ar" && root.getAttribute("dir") === "rtl",
+      "لغة الصفحة", "الصفحة عربي واتجاهها من اليمين للشمال.");
+
+    var sections = doc.querySelectorAll("section").length;
+    add(sections >= 4, "أقسام الموقع", sections + " أقسام ظاهرة في المشروع.");
+
+    var brokenLinks = [];
+    Array.prototype.forEach.call(doc.querySelectorAll('a[href^="#"]'), function (link) {
+      var id = (link.getAttribute("href") || "").slice(1);
+      if (!id) return;
+      if (!doc.getElementById(id)) brokenLinks.push(link.textContent.trim() || "#" + id);
+    });
+    add(brokenLinks.length === 0, "لينكات القوايم",
+      brokenLinks.length
+        ? "لينكات مش بتوصل لحاجة: " + brokenLinks.join("، ")
+        : "كل لينك في القايمة بيروح لقسم موجود فعلًا.");
+
+    var images = Array.prototype.slice.call(doc.querySelectorAll("img"));
+    var brokenImages = images.filter(function (img) {
+      return !img.complete || img.naturalWidth === 0;
+    });
+    add(brokenImages.length === 0, "الصور",
+      images.length === 0
+        ? "المشروع مش فيه صور محتاجة تحميل."
+        : brokenImages.length
+          ? brokenImages.length + " صورة مش بتحمّل."
+          : images.length + " صورة كلها بتحمّل تمام.");
+
+    var waLinks = Array.prototype.slice.call(doc.querySelectorAll('a[href^="https://wa.me/"]'));
+    var waOk = waLinks.some(function (link) {
+      return /wa\.me\/\d{10,}/.test(link.getAttribute("href"));
+    });
+    add(waLinks.length > 0 && waOk, "زرار الواتساب",
+      waLinks.length === 0
+        ? "مفيش زرار واتساب في المشروع."
+        : waOk
+          ? "زرار الواتساب موجود ورقمه مظبوط."
+          : "رقم الواتساب اللي في الزرار ناقص.");
+
+    var emptyNodes = 0;
+    Array.prototype.forEach.call(doc.querySelectorAll("h1, h2, h3, .card p"), function (node) {
+      if (!node.textContent.trim()) emptyNodes += 1;
+    });
+    var badTokens = /undefined|\[object Object\]|NaN/.test(bodyText);
+    add(emptyNodes === 0 && !badTokens, "نصوص الصفحة",
+      emptyNodes
+        ? "في " + emptyNodes + " عنوان أو كارت فاضي."
+        : badTokens
+          ? "في كلام مش مظبوط في الصفحة (undefined أو NaN)."
+          : "كل العناوين والكروت فيها كلام.");
+
+    var digits = (state.phone || "").replace(/[^0-9]/g, "");
+    var phoneShown = !digits || bodyText.replace(/[^0-9]/g, "").indexOf(digits) !== -1;
+    add(phoneShown, "رقم التواصل",
+      !digits
+        ? "مفيش رقم موبايل متسجل."
+        : phoneShown
+          ? "رقم الموبايل ظاهر في المشروع."
+          : "الرقم مش ظاهر في المشروع — العملاء مش هيعرفوا يكلموك.");
+
+    var external = [];
+    Array.prototype.forEach.call(doc.querySelectorAll('a[href^="http"]'), function (link) {
+      var href = link.getAttribute("href") || "";
+      if (!/^https:\/\/wa\.me\//.test(href)) external.push(href);
+    });
+    add(external.length === 0, "لينكات برّه المشروع",
+      external.length
+        ? "في لينكات خارجية: " + external.slice(0, 3).join("، ")
+        : "كل اللينكات جوه المشروع أو على واتساب.");
+
+    renderResults(checks);
+  }
+
+  function renderResults(checks) {
+    var box = $("rk-test-results");
+    if (!box) return;
+
+    var okCount = 0;
+    checks.forEach(function (check) {
+      if (check.ok) okCount += 1;
+    });
+    var badCount = checks.length - okCount;
+
+    box.innerHTML = "";
+
+    var head = document.createElement("div");
+    head.className = "rk-test-head " + (badCount ? "bad" : "good");
+    var headStrong = document.createElement("strong");
+    headStrong.textContent = badCount
+      ? "لاقينا " + badCount + " حاجة محتاجة تعديل"
+      : "مشروعك جاهز — كل حاجة تمام ✅";
+    var headSpan = document.createElement("span");
+    headSpan.textContent = okCount + " من " + checks.length + " تمام";
+    head.appendChild(headStrong);
+    head.appendChild(headSpan);
+    box.appendChild(head);
+
+    var list = document.createElement("ul");
+    checks.forEach(function (check) {
+      var item = document.createElement("li");
+      item.className = check.ok ? "ok" : "bad";
+
+      var mark = document.createElement("span");
+      mark.className = "mark";
+      mark.textContent = check.ok ? "✅" : "⚠️";
+
+      var wrap = document.createElement("div");
+      var name = document.createElement("b");
+      name.textContent = check.title;
+      var detail = document.createElement("span");
+      detail.textContent = check.detail;
+      wrap.appendChild(name);
+      wrap.appendChild(detail);
+
+      item.appendChild(mark);
+      item.appendChild(wrap);
+      list.appendChild(item);
+    });
+    box.appendChild(list);
+    box.hidden = false;
   }
 
   // ----------------------------------------------------------
@@ -521,6 +734,18 @@
 
     $("rk-open").addEventListener("click", openPreview);
     $("rk-restart").addEventListener("click", restart);
+    $("rk-test").addEventListener("click", runTests);
+
+    $("rk-console-clear").addEventListener("click", clearConsole);
+
+    // أخطاء الصفحة المولّدة بتيجي من المراقب اللي جوه المعاينة
+    window.addEventListener("message", function (event) {
+      var frame = $("rk-preview");
+      if (!frame || event.source !== frame.contentWindow) return;
+      var data = event.data;
+      if (!data || data.__rocketPreview !== 1) return;
+      addConsoleLine(data.text);
+    });
 
     $("rk-send").addEventListener("click", function () {
       setTimeout(function () {

@@ -149,13 +149,35 @@
     <div class="rk-preview-bar">
       <div class="rk-devices" role="group" aria-label="حجم المعاينة">
         <button type="button" data-device="desktop" class="on">💻 كمبيوتر</button>
-        <button type="button" data-device="phone">📱 موبايل</button>
+        <button type="button" data-device="phone">📱 زي ما هيبان على الموبايل</button>
       </div>
       <button type="button" class="btn btn-ghost btn-sm" id="rk-open">افتح المعاينة كاملة ↗</button>
     </div>
 
     <div class="rk-frame" id="rk-frame">
+      <div class="rk-notch" aria-hidden="true"></div>
       <iframe id="rk-preview" title="معاينة المشروع"></iframe>
+    </div>
+
+    <p class="rk-pwa-note" id="rk-pwa-note" hidden>
+      📱 المشروع ده تطبيق ويب (PWA) بيتثبت على شاشة الموبايل — مش ملف APK ومش على Play Store.
+      التثبيت والتشغيل أوفلاين بيشتغلوا بعد ما المشروع يترفع على دومين بـ HTTPS.
+    </p>
+
+    <div class="rk-tools">
+      <button type="button" class="btn btn-ghost btn-sm" id="rk-test">🔍 اختبر مشروعي</button>
+      <span class="rk-tools-hint">الاختبار بيشتغل على المشروع اللي فوق نفسه.</span>
+    </div>
+
+    <div class="rk-test-results" id="rk-test-results" hidden></div>
+
+    <div class="rk-console" id="rk-console">
+      <div class="rk-console-head">
+        <span>🐞 كونسول الأخطاء</span>
+        <button type="button" id="rk-console-clear">مسح</button>
+      </div>
+      <ul id="rk-console-list"></ul>
+      <p class="rk-console-empty" id="rk-console-empty">مفيش أخطاء — المشروع شغال تمام.</p>
     </div>
 
     <div class="rk-price">

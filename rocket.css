@@ -640,8 +640,22 @@ header {
   border-radius: 18px;
   padding: 10px;
   display: flex;
-  justify-content: center;
+  flex-direction: column;
+  align-items: center;
   overflow: hidden;
+}
+
+.rk-notch {
+  display: none;
+  width: 120px;
+  height: 16px;
+  border-radius: 0 0 14px 14px;
+  background: rgba(255, 255, 255, .1);
+  margin-bottom: 8px;
+}
+
+.rk-frame.phone .rk-notch {
+  display: block;
 }
 
 .rk-frame iframe {
@@ -836,5 +850,177 @@ footer a {
 
   .brand span {
     font-size: 12px;
+  }
+}
+
+/* ---------- بيئة التجربة: الاختبار والكونسول ---------- */
+
+.rk-pwa-note {
+  margin-top: 14px;
+  font-size: 12.5px;
+  color: #d9d2ff;
+  background: rgba(109, 75, 255, .12);
+  border: 1px solid rgba(109, 75, 255, .35);
+  border-radius: 12px;
+  padding: 11px 14px;
+  line-height: 1.9;
+}
+
+.rk-tools {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 14px;
+}
+
+.rk-tools-hint {
+  font-size: 12.5px;
+  color: #8f98b3;
+}
+
+.rk-test-results {
+  margin-top: 14px;
+  border: 1px solid rgba(255, 255, 255, .12);
+  border-radius: 14px;
+  overflow: hidden;
+  background: rgba(255, 255, 255, .03);
+}
+
+.rk-test-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 13px 16px;
+  font-size: 14px;
+}
+
+.rk-test-head.good {
+  background: rgba(46, 213, 115, .12);
+  border-bottom: 1px solid rgba(46, 213, 115, .3);
+}
+
+.rk-test-head.bad {
+  background: rgba(255, 128, 149, .1);
+  border-bottom: 1px solid rgba(255, 128, 149, .3);
+}
+
+.rk-test-head strong {
+  font-size: 14.5px;
+}
+
+.rk-test-head span {
+  font-size: 12.5px;
+  color: #b6bed4;
+}
+
+.rk-test-results ul {
+  list-style: none;
+  margin: 0;
+  padding: 8px 16px 14px;
+}
+
+.rk-test-results li {
+  display: flex;
+  gap: 10px;
+  padding: 9px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, .06);
+  font-size: 13px;
+}
+
+.rk-test-results li:last-child {
+  border-bottom: 0;
+}
+
+.rk-test-results li .mark {
+  flex: 0 0 auto;
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+.rk-test-results li b {
+  display: block;
+  font-size: 13.5px;
+  color: #fff;
+  margin-bottom: 2px;
+}
+
+.rk-test-results li span {
+  color: #a9b2cc;
+  font-size: 12.5px;
+}
+
+.rk-test-results li.bad b {
+  color: #ffb3c0;
+}
+
+.rk-console {
+  margin-top: 14px;
+  border: 1px solid rgba(255, 255, 255, .1);
+  border-radius: 14px;
+  background: #0a0e18;
+  overflow: hidden;
+}
+
+.rk-console-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 14px;
+  background: rgba(255, 255, 255, .04);
+  border-bottom: 1px solid rgba(255, 255, 255, .08);
+  font-size: 13px;
+  color: #c3cbe2;
+}
+
+.rk-console-head button {
+  border: 0;
+  background: rgba(255, 255, 255, .08);
+  color: #c3cbe2;
+  border-radius: 8px;
+  padding: 4px 11px;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.rk-console ul {
+  list-style: none;
+  margin: 0;
+  padding: 8px 14px;
+  max-height: 190px;
+  overflow-y: auto;
+  font-family: "Courier New", monospace;
+  font-size: 12.5px;
+  direction: rtl;
+  text-align: start;
+}
+
+.rk-console li {
+  padding: 6px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, .05);
+  color: #ffb3c0;
+  word-break: break-word;
+}
+
+.rk-console li:last-child {
+  border-bottom: 0;
+}
+
+.rk-console-empty {
+  padding: 10px 14px 14px;
+  font-size: 12.5px;
+  color: #7ef0a8;
+}
+
+@media (max-width: 560px) {
+  .rk-console ul {
+    font-size: 12px;
+  }
+
+  .rk-test-results li {
+    font-size: 12.5px;
   }
 }
