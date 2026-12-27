@@ -7,8 +7,8 @@ const FILES_TO_CACHE = [
   "./",
   "./index.html",
   "./manifest.json",
-  "./altofan/logo.png",
-  "./altofan/logo-round-512.png"
+  "./logo.png",
+  "./logo-round-512.png"
 ];
 
 self.addEventListener("install", (event) => {

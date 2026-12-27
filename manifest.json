@@ -11,13 +11,13 @@
   "dir": "rtl",
   "icons": [
     {
-      "src": "altofan/logo-round-512.png",
+      "src": "logo-round-512.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "altofan/logo-round-512.png",
+      "src": "logo-round-512.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "maskable"

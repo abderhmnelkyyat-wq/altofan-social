@@ -93,12 +93,6 @@
     const nameBox = $("altofan-user-name");
     if (nameBox) nameBox.textContent = name;
 
-    const adminLink = $("altofan-admin-link");
-    if (adminLink) {
-      const isAdmin =
-        currentProfile && ["owner", "admin"].includes(currentProfile.role);
-      adminLink.hidden = !isAdmin;
-    }
   }
 
   async function applySession(session) {

@@ -206,13 +206,3 @@ from (values
   ('استضافة + دومين', 'تبدأ من 1800 جنيه', 1800, 13)
 ) as v(name, description, price, sort_order)
 where not exists (select 1 from public.products);
-
-
--- ---------- 9) خطوة أخيرة بعد التشغيل ----------
--- عشان حسابك يبقى مالك اللوحة، سجّل حساب من الموقع الأول،
--- وبعدها شغّل السطر ده (ببريدك):
---
---   update public.profiles set role = 'owner'
---   where id = (select id from auth.users where email = 'YOUR_EMAIL_HERE');
---
--- وبعد كده افتح admin.html وسجّل دخول.

@@ -1,5 +1,4 @@
 User-agent: *
 Allow: /
 
-# بعد ما تربط الدومين بتاعك، ضيف السطر ده تحت (وغيّر الدومين):
-# Sitemap: https://your-domain.com/sitemap.xml
+Sitemap: https://abderhmnelkyyat-wq.github.io/altofansocial1/sitemap.xml
