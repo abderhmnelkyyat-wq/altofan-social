@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://abderhmnelkyyat-wq.github.io/altofansocial1/sitemap.xml
+Sitemap: https://abderhmnelkyyat-wq.github.io/altofan-social/sitemap.xml
