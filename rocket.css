@@ -1,0 +1,798 @@
+/* ============================================================
+   صاروخ الطوفان — ستايل الصفحة
+   نفس هوية موقع الطوفان سوشيال: خلفية غامقة، بنفسجي/أزرق.
+   ============================================================ */
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: Arial, Tahoma, sans-serif;
+  background:
+    radial-gradient(circle at 20% 0%, rgba(87, 47, 255, .20), transparent 32%),
+    radial-gradient(circle at 85% 8%, rgba(0, 174, 255, .13), transparent 30%),
+    #070a10;
+  color: #fff;
+  line-height: 1.8;
+  overflow-x: hidden;
+  min-height: 100vh;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+img {
+  max-width: 100%;
+}
+
+.wrap {
+  width: min(1150px, 92%);
+  margin: auto;
+}
+
+/* ---------- الهيدر ---------- */
+
+header {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  background: rgba(7, 10, 16, .84);
+  backdrop-filter: blur(18px);
+  border-bottom: 1px solid rgba(255, 255, 255, .08);
+}
+
+.bar {
+  min-height: 76px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 900;
+  line-height: 1.15;
+}
+
+.brand img {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  object-fit: contain;
+  display: block;
+}
+
+.brand span {
+  font-size: 13.5px;
+}
+
+.brand small {
+  display: block;
+  color: #9ca3af;
+  font-size: 8.5px;
+  letter-spacing: .6px;
+  margin-top: 2px;
+}
+
+.top-nav {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  font-size: 14px;
+  color: #c3cbe2;
+}
+
+.top-nav a:hover {
+  color: #fff;
+}
+
+.top-nav a.on {
+  color: #fff;
+  font-weight: 700;
+}
+
+.top-nav .nav-btn {
+  padding: 9px 16px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #6d4bff, #00aeff);
+  color: #fff;
+  font-weight: 700;
+  font-size: 13.5px;
+}
+
+/* ---------- رأس الصفحة ---------- */
+
+.rk-top {
+  padding: 42px 0 8px;
+  text-align: center;
+}
+
+.rk-badge {
+  display: inline-block;
+  padding: 6px 16px;
+  border-radius: 999px;
+  background: rgba(109, 75, 255, .18);
+  border: 1px solid rgba(109, 75, 255, .45);
+  font-size: 13px;
+  color: #d9d2ff;
+  margin-bottom: 14px;
+}
+
+.rk-top h1 {
+  font-size: clamp(24px, 4.2vw, 38px);
+  line-height: 1.35;
+  margin-bottom: 10px;
+}
+
+.rk-top h1 span {
+  background: linear-gradient(135deg, #8b6bff, #35c4ff);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.rk-top p {
+  color: #b6bed4;
+  font-size: 15px;
+  max-width: 620px;
+  margin: auto;
+}
+
+/* ---------- مؤشر الخطوات ---------- */
+
+.rk-steps {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  margin: 24px 0 18px;
+}
+
+.rk-steps li {
+  font-size: 12.5px;
+  color: #8f98b3;
+  border: 1px solid rgba(255, 255, 255, .08);
+  border-radius: 12px;
+  padding: 9px 10px;
+  background: rgba(255, 255, 255, .02);
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.rk-steps li b {
+  display: inline-grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, .1);
+  font-size: 11px;
+  flex: 0 0 auto;
+}
+
+.rk-steps li.done {
+  color: #c3cbe2;
+  border-color: rgba(109, 75, 255, .3);
+}
+
+.rk-steps li.on {
+  color: #fff;
+  border-color: rgba(109, 75, 255, .65);
+  background: rgba(109, 75, 255, .14);
+}
+
+.rk-steps li.on b {
+  background: linear-gradient(135deg, #6d4bff, #00aeff);
+}
+
+/* ---------- الألواح ---------- */
+
+.rk-panel {
+  scroll-margin-top: 92px;
+  background: rgba(255, 255, 255, .032);
+  border: 1px solid rgba(255, 255, 255, .09);
+  border-radius: 20px;
+  padding: 26px;
+  margin-bottom: 40px;
+}
+
+.rk-panel h2 {
+  font-size: 20px;
+  margin-bottom: 6px;
+}
+
+.rk-panel .sub {
+  color: #a9b2cc;
+  font-size: 14px;
+  margin-bottom: 18px;
+}
+
+/* ---------- خطوة الفكرة ---------- */
+
+#rk-idea {
+  width: 100%;
+  min-height: 150px;
+  resize: vertical;
+  background: rgba(255, 255, 255, .05);
+  border: 1px solid rgba(255, 255, 255, .13);
+  border-radius: 14px;
+  padding: 15px 16px;
+  color: #fff;
+  font-size: 15.5px;
+  line-height: 1.8;
+}
+
+#rk-idea::placeholder {
+  color: #7d869e;
+}
+
+#rk-idea:focus {
+  outline: none;
+  border-color: #6d4bff;
+  box-shadow: 0 0 0 3px rgba(109, 75, 255, .18);
+}
+
+.rk-examples {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.rk-examples button {
+  background: rgba(255, 255, 255, .05);
+  border: 1px solid rgba(255, 255, 255, .12);
+  color: #c3cbe2;
+  border-radius: 999px;
+  padding: 7px 14px;
+  font-size: 12.5px;
+  cursor: pointer;
+  transition: .18s;
+  text-align: start;
+}
+
+.rk-examples button:hover {
+  border-color: rgba(109, 75, 255, .6);
+  color: #fff;
+}
+
+.rk-examples-label {
+  font-size: 12.5px;
+  color: #8f98b3;
+  margin-top: 16px;
+  margin-bottom: 2px;
+}
+
+/* ---------- أزرار ---------- */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 22px;
+  border-radius: 12px;
+  font-size: 14.5px;
+  font-weight: 700;
+  border: 0;
+  cursor: pointer;
+  transition: .2s;
+  text-align: center;
+}
+
+.btn-main {
+  background: linear-gradient(135deg, #6d4bff, #00aeff);
+  color: #fff;
+  box-shadow: 0 8px 22px rgba(109, 75, 255, .28);
+}
+
+.btn-main:hover {
+  filter: brightness(1.08);
+  transform: translateY(-1px);
+}
+
+.btn-ghost {
+  background: rgba(255, 255, 255, .06);
+  border: 1px solid rgba(255, 255, 255, .14);
+  color: #e6eaf7;
+}
+
+.btn-ghost:hover {
+  background: rgba(255, 255, 255, .1);
+}
+
+.btn-lg {
+  padding: 15px 28px;
+  font-size: 16px;
+  width: 100%;
+}
+
+.btn-sm {
+  padding: 9px 15px;
+  font-size: 13px;
+}
+
+.btn:disabled {
+  opacity: .55;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.rk-actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 20px;
+}
+
+.rk-actions .btn-main {
+  flex: 1 1 220px;
+}
+
+/* ---------- اختيار النوع ---------- */
+
+.rk-types {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin-top: 6px;
+}
+
+.rk-type {
+  position: relative;
+  text-align: start;
+  background: rgba(255, 255, 255, .04);
+  border: 1px solid rgba(255, 255, 255, .1);
+  border-radius: 16px;
+  padding: 16px;
+  color: #fff;
+  cursor: pointer;
+  transition: .18s;
+}
+
+.rk-type:hover {
+  border-color: rgba(109, 75, 255, .6);
+  transform: translateY(-2px);
+  background: rgba(109, 75, 255, .1);
+}
+
+.rk-type .ico {
+  font-size: 24px;
+  display: block;
+  margin-bottom: 8px;
+}
+
+.rk-type b {
+  display: block;
+  font-size: 15.5px;
+  margin-bottom: 3px;
+}
+
+.rk-type small {
+  color: #a9b2cc;
+  font-size: 12.5px;
+  line-height: 1.6;
+  display: block;
+}
+
+.rk-type.suggested {
+  border-color: rgba(0, 174, 255, .7);
+  background: rgba(0, 174, 255, .1);
+}
+
+.rk-type .tag {
+  position: absolute;
+  top: 10px;
+  inset-inline-end: 10px;
+  font-size: 10.5px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #6d4bff, #00aeff);
+  color: #fff;
+  font-weight: 700;
+}
+
+/* ---------- فورم التفاصيل ---------- */
+
+.rk-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0 14px;
+}
+
+.rk-field {
+  margin-bottom: 15px;
+}
+
+.rk-field > label {
+  display: block;
+  font-size: 13.5px;
+  color: #c3cbe2;
+  margin-bottom: 6px;
+}
+
+.rk-field .req {
+  color: #ff8095;
+}
+
+.rk-field input,
+.rk-field select,
+.rk-field textarea {
+  width: 100%;
+  background: rgba(255, 255, 255, .05);
+  border: 1px solid rgba(255, 255, 255, .13);
+  border-radius: 12px;
+  padding: 12px 14px;
+  color: #fff;
+  font-size: 15px;
+  line-height: 1.7;
+}
+
+.rk-field textarea {
+  min-height: 92px;
+  resize: vertical;
+}
+
+.rk-field input::placeholder,
+.rk-field textarea::placeholder {
+  color: #7d869e;
+}
+
+.rk-field input:focus,
+.rk-field select:focus,
+.rk-field textarea:focus {
+  outline: none;
+  border-color: #6d4bff;
+  box-shadow: 0 0 0 3px rgba(109, 75, 255, .18);
+}
+
+.rk-field select option {
+  background: #10141f;
+  color: #fff;
+}
+
+.rk-field.bad input,
+.rk-field.bad select,
+.rk-field.bad textarea {
+  border-color: #ff5c7a;
+}
+
+.rk-swatches {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.rk-swatch {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 13px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, .05);
+  border: 1px solid rgba(255, 255, 255, .12);
+  color: #c3cbe2;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.rk-swatch i {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  display: block;
+}
+
+.rk-swatch.on {
+  border-color: #8b6bff;
+  color: #fff;
+  background: rgba(109, 75, 255, .16);
+}
+
+.rk-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.rk-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 13px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, .05);
+  border: 1px solid rgba(255, 255, 255, .12);
+  color: #c3cbe2;
+  font-size: 13px;
+  cursor: pointer;
+  user-select: none;
+}
+
+.rk-chip input {
+  accent-color: #6d4bff;
+  width: 15px;
+  height: 15px;
+}
+
+.rk-chip.on {
+  color: #fff;
+  border-color: #8b6bff;
+  background: rgba(109, 75, 255, .14);
+}
+
+.rk-error {
+  color: #ff8095;
+  font-size: 13.5px;
+  margin-top: 4px;
+  min-height: 20px;
+}
+
+.rk-hint {
+  font-size: 13.5px;
+  color: #b6bed4;
+  background: rgba(0, 174, 255, .08);
+  border: 1px solid rgba(0, 174, 255, .25);
+  border-radius: 12px;
+  padding: 10px 14px;
+  margin-bottom: 14px;
+}
+
+/* ---------- نتيجة التنفيذ ---------- */
+
+.rk-preview-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin: 16px 0 12px;
+}
+
+.rk-devices {
+  display: inline-flex;
+  gap: 4px;
+  background: rgba(255, 255, 255, .05);
+  padding: 4px;
+  border-radius: 11px;
+}
+
+.rk-devices button {
+  border: 0;
+  background: transparent;
+  color: #c3cbe2;
+  padding: 7px 13px;
+  border-radius: 8px;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.rk-devices button.on {
+  background: linear-gradient(135deg, #6d4bff, #00aeff);
+  color: #fff;
+}
+
+.rk-frame {
+  background: #0a0e18;
+  border: 1px solid rgba(255, 255, 255, .1);
+  border-radius: 18px;
+  padding: 10px;
+  display: flex;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.rk-frame iframe {
+  width: 100%;
+  height: 620px;
+  border: 0;
+  border-radius: 10px;
+  background: #000;
+  display: block;
+}
+
+.rk-frame.phone iframe {
+  width: 390px;
+  max-width: 100%;
+  height: 680px;
+  border-radius: 24px;
+  box-shadow: 0 0 0 7px rgba(255, 255, 255, .07);
+}
+
+.rk-price {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  background: linear-gradient(135deg, rgba(109, 75, 255, .18), rgba(0, 174, 255, .1));
+  border: 1px solid rgba(109, 75, 255, .38);
+  border-radius: 16px;
+  padding: 18px 20px;
+  margin-top: 16px;
+}
+
+.rk-price small {
+  display: block;
+  color: #b6bed4;
+  font-size: 12.5px;
+}
+
+.rk-price strong {
+  display: block;
+  font-size: 22px;
+  line-height: 1.4;
+}
+
+.rk-price span {
+  display: block;
+  color: #a9b2cc;
+  font-size: 12.5px;
+}
+
+.rk-price .badge {
+  font-size: 12.5px;
+  color: #d9d2ff;
+  background: rgba(255, 255, 255, .08);
+  border: 1px solid rgba(255, 255, 255, .14);
+  border-radius: 999px;
+  padding: 5px 12px;
+  white-space: nowrap;
+}
+
+.rk-send {
+  margin-top: 18px;
+}
+
+.rk-note {
+  color: #a9b2cc;
+  font-size: 12.5px;
+  margin-top: 10px;
+  text-align: center;
+}
+
+.rk-sent {
+  margin-top: 10px;
+  font-size: 13.5px;
+  color: #7ef0a8;
+  background: rgba(46, 213, 115, .1);
+  border: 1px solid rgba(46, 213, 115, .3);
+  border-radius: 12px;
+  padding: 10px 14px;
+  text-align: center;
+}
+
+/* ---------- الفوتر ---------- */
+
+footer {
+  border-top: 1px solid rgba(255, 255, 255, .08);
+  padding: 26px 0 34px;
+  text-align: center;
+  color: #8f98b3;
+  font-size: 13px;
+}
+
+footer a {
+  color: #c3cbe2;
+  text-decoration: underline;
+}
+
+/* ---------- زرار واتساب الثابت ---------- */
+
+.whatsapp {
+  position: fixed;
+  inset-inline-start: 18px;
+  bottom: 18px;
+  z-index: 900;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: #25d366;
+  display: grid;
+  place-items: center;
+  box-shadow: 0 10px 26px rgba(0, 0, 0, .4);
+}
+
+/* ---------- الموبايل ---------- */
+
+@media (max-width: 900px) {
+  .rk-types {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 820px) {
+  .top-nav {
+    gap: 10px;
+    font-size: 13px;
+  }
+
+  .top-nav .hide-sm {
+    display: none;
+  }
+
+  .rk-panel {
+    padding: 20px 16px;
+  }
+
+  .rk-steps {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .rk-frame iframe {
+    height: 520px;
+  }
+
+  .rk-frame.phone iframe {
+    height: 560px;
+  }
+}
+
+@media (max-width: 560px) {
+  .brand small {
+    display: none;
+  }
+
+  .brand span {
+    font-size: 12.5px;
+    white-space: nowrap;
+  }
+
+  .top-nav a.on {
+    font-size: 12px;
+    white-space: nowrap;
+  }
+
+  .top-nav .nav-btn {
+    padding: 8px 12px;
+    font-size: 12.5px;
+  }
+
+  .rk-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .rk-types {
+    grid-template-columns: 1fr;
+  }
+
+  .rk-top {
+    padding: 28px 0 4px;
+  }
+
+  .rk-panel h2 {
+    font-size: 18px;
+  }
+
+  .rk-price {
+    padding: 15px 16px;
+  }
+
+  .rk-price strong {
+    font-size: 19px;
+  }
+
+  .brand span {
+    font-size: 12px;
+  }
+}
