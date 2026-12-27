@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>لوحة التحكم | الطوفان سوشيال</title>
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" href="altofan/logo-round-512.png" type="image/png">
+  <meta name="theme-color" content="#080b12">
+
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: Arial, Tahoma, sans-serif;
+      background:
+        radial-gradient(circle at 15% 5%, rgba(87,47,255,.16), transparent 30%),
+        #070a10;
+      color: #fff;
+      line-height: 1.7;
+      min-height: 100vh;
+    }
+
+    a { color: #9aa4ff; }
+
+    header {
+      border-bottom: 1px solid rgba(255,255,255,.08);
+      background: rgba(7,10,16,.8);
+      backdrop-filter: blur(14px);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+
+    .bar {
+      width: min(1100px, 94%);
+      margin: auto;
+      min-height: 68px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 900; }
+    .brand img { width: 40px; height: 40px; border-radius: 10px; object-fit: contain; }
+    .brand small { display: block; color: #8f97a6; font-size: 11px; font-weight: normal; }
+
+    .back { font-size: 14px; color: #cfd4de; text-decoration: none; }
+
+    main { width: min(1100px, 94%); margin: 30px auto 70px; }
+
+    .card {
+      background: rgba(255,255,255,.045);
+      border: 1px solid rgba(255,255,255,.09);
+      border-radius: 20px;
+      padding: 26px;
+    }
+
+    h1 { font-size: 26px; margin-bottom: 8px; }
+    h2 { font-size: 19px; margin-bottom: 14px; }
+    .muted { color: #9aa2b1; font-size: 14px; }
+
+    .login-wrap { max-width: 440px; margin: 40px auto; }
+
+    label { display: block; margin: 14px 0 6px; font-size: 14px; color: #c9ccd3; }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 13px;
+      border-radius: 12px;
+      background: #10151f;
+      border: 1px solid #252b37;
+      color: #fff;
+      outline: none;
+      font: inherit;
+    }
+
+    input:focus, select:focus, textarea:focus { border-color: #6a5bff; }
+
+    button {
+      font: inherit;
+      cursor: pointer;
+      border: 0;
+      border-radius: 12px;
+      padding: 12px 18px;
+      font-weight: 800;
+    }
+
+    .btn-primary {
+      width: 100%;
+      margin-top: 18px;
+      background: linear-gradient(135deg,#6946ff,#008dff);
+      color: #fff;
+    }
+
+    .btn-primary:disabled { opacity: .6; cursor: default; }
+
+    .btn-ghost {
+      background: #151d2b;
+      border: 1px solid #333d52;
+      color: #fff;
+      font-weight: 600;
+      font-size: 13px;
+      padding: 8px 12px;
+    }
+
+    .msg { margin-top: 14px; font-size: 14px; min-height: 20px; }
+    .msg.error { color: #ff8b8b; }
+    .msg.ok { color: #9ad6a0; }
+
+    .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin: 22px 0; }
+
+    .tab {
+      background: #121a28;
+      border: 1px solid #273044;
+      color: #cfd4de;
+      font-size: 14px;
+      font-weight: 600;
+      padding: 10px 16px;
+    }
+
+    .tab.active { background: #2a2f8f; border-color: #5965f2; color: #fff; }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+
+    .stat {
+      background: #0f1520;
+      border: 1px solid #232c3d;
+      border-radius: 16px;
+      padding: 16px;
+    }
+
+    .stat b { display: block; font-size: 26px; }
+    .stat span { color: #9aa2b1; font-size: 13px; }
+
+    .table-wrap { overflow-x: auto; }
+
+    table { width: 100%; border-collapse: collapse; font-size: 14px; }
+
+    th, td {
+      text-align: right;
+      padding: 11px 10px;
+      border-bottom: 1px solid #1e2635;
+      vertical-align: top;
+    }
+
+    th { color: #9aa2b1; font-weight: 600; font-size: 13px; white-space: nowrap; }
+
+    td input, td select { padding: 8px; font-size: 13px; min-width: 90px; }
+
+    .row-actions { display: flex; gap: 6px; flex-wrap: wrap; }
+
+    .product-form {
+      display: grid;
+      grid-template-columns: 2fr 3fr 1fr auto;
+      gap: 10px;
+      align-items: end;
+      margin-bottom: 20px;
+    }
+
+    .product-form label { margin-top: 0; }
+
+    .empty { color: #8b93a3; font-size: 14px; padding: 18px 0; }
+
+    .offline {
+      max-width: 620px;
+      margin: 60px auto;
+      text-align: center;
+    }
+
+    .offline .badge {
+      display: inline-block;
+      padding: 7px 14px;
+      border-radius: 30px;
+      border: 1px solid #6b7280;
+      color: #c8cedb;
+      font-size: 13px;
+      margin-bottom: 18px;
+    }
+
+    code {
+      background: #10151f;
+      border: 1px solid #232c3d;
+      border-radius: 8px;
+      padding: 2px 6px;
+      font-size: 13px;
+      direction: ltr;
+      display: inline-block;
+    }
+
+    @media (max-width: 700px) {
+      .product-form { grid-template-columns: 1fr; }
+      main { margin-top: 20px; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="bar">
+    <div class="brand">
+      <img src="altofan/logo.png" alt="الطوفان سوشيال">
+      <span>
+        لوحة التحكم
+        <small>الطوفان سوشيال</small>
+      </span>
+    </div>
+    <a class="back" href="index.html">← رجوع للموقع</a>
+  </div>
+</header>
+
+<main>
+
+  <!-- الحالة: قاعدة البيانات مش متوصّلة -->
+  <section id="admin-off" class="card offline" hidden>
+    <div class="badge">الدخول غير مفعّل</div>
+    <h1>لوحة التحكم جاهزة، بس قاعدة البيانات مش متوصّلة</h1>
+    <p class="muted" style="margin-top:14px">
+      الموقع مبني بحيث ميظهرش أي تسجيل دخول وهو مش متوصّل، عشان محدش يدخل
+      على حاجة شكلها شغالة وهي مش شغالة.
+    </p>
+    <p class="muted" style="margin-top:14px">
+      عشان تفعّلها: افتح ملف <code>supabase.js</code> وحط فيه
+      <code>Project URL</code> و <code>anon key</code> من مشروع Supabase الجديد،
+      وبعدها نفّذ ملف <code>supabase-schema.sql</code> مرة واحدة في SQL Editor.
+    </p>
+    <p class="muted" style="margin-top:14px">
+      بعدها الصفحة دي هتطلب بريد وكلمة مرور، وهتفتح بس للحساب اللي دوره
+      <code>owner</code> أو <code>admin</code>.
+    </p>
+  </section>
+
+  <!-- تسجيل الدخول -->
+  <section id="admin-login" class="card login-wrap" hidden>
+    <h1>تسجيل الدخول</h1>
+    <p class="muted">لوحة التحكم للحساب المسؤول بس.</p>
+
+    <form id="login-form" novalidate>
+      <label for="email">البريد الإلكتروني</label>
+      <input id="email" type="email" autocomplete="email" required placeholder="name@example.com">
+
+      <label for="password">كلمة المرور</label>
+      <input id="password" type="password" autocomplete="current-password" required placeholder="••••••••">
+
+      <button class="btn-primary" type="submit" id="login-submit">دخول</button>
+      <p class="msg" id="login-msg" role="alert"></p>
+    </form>
+  </section>
+
+  <!-- لوحة التحكم -->
+  <section id="admin-dashboard" hidden>
+    <div class="card" style="margin-bottom:20px">
+      <div class="bar" style="min-height:auto;width:100%;padding:0">
+        <div>
+          <h1>أهلاً <span id="admin-name">—</span></h1>
+          <p class="muted">إدارة الطلبات والباقات والعملاء.</p>
+        </div>
+        <button class="btn-ghost" type="button" id="logout">خروج</button>
+      </div>
+    </div>
+
+    <div class="stats">
+      <div class="stat"><b id="stat-orders">0</b><span>طلبات</span></div>
+      <div class="stat"><b id="stat-new">0</b><span>طلبات جديدة</span></div>
+      <div class="stat"><b id="stat-paid">0</b><span>مدفوعة</span></div>
+      <div class="stat"><b id="stat-products">0</b><span>باقات ظاهرة</span></div>
+    </div>
+
+    <div class="tabs">
+      <button class="tab active" type="button" data-tab="orders">الطلبات</button>
+      <button class="tab" type="button" data-tab="products">الباقات</button>
+      <button class="tab" type="button" data-tab="customers">العملاء</button>
+    </div>
+
+    <div class="card" id="tab-orders">
+      <h2>الطلبات</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>التاريخ</th>
+              <th>الباقة</th>
+              <th>السعر</th>
+              <th>الاسم</th>
+              <th>الموبايل</th>
+              <th>ملاحظات</th>
+              <th>الحالة</th>
+            </tr>
+          </thead>
+          <tbody id="orders-body">
+            <tr><td colspan="7" class="empty">جاري التحميل...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card" id="tab-products" hidden>
+      <h2>الباقات</h2>
+
+      <form class="product-form" id="product-form">
+        <div>
+          <label for="p-name">اسم الباقة</label>
+          <input id="p-name" required placeholder="باقة البداية">
+        </div>
+        <div>
+          <label for="p-desc">الوصف</label>
+          <input id="p-desc" placeholder="تصميمات أساسية للسوشيال ميديا">
+        </div>
+        <div>
+          <label for="p-price">السعر</label>
+          <input id="p-price" type="number" min="0" step="1" required placeholder="99">
+        </div>
+        <button class="btn-ghost" type="submit" style="padding:13px 18px">إضافة</button>
+      </form>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>الاسم</th>
+              <th>الوصف</th>
+              <th>السعر</th>
+              <th>ظاهرة؟</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody id="products-body">
+            <tr><td colspan="5" class="empty">جاري التحميل...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card" id="tab-customers" hidden>
+      <h2>العملاء</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>الاسم</th>
+              <th>الدور</th>
+              <th>تاريخ التسجيل</th>
+            </tr>
+          </thead>
+          <tbody id="customers-body">
+            <tr><td colspan="3" class="empty">جاري التحميل...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <p class="msg" id="admin-msg" role="status"></p>
+  </section>
+
+</main>
+
+<script src="supabase.js"></script>
+<script src="admin.js"></script>
+
+</body>
+</html>

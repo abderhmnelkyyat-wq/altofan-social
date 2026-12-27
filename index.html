@@ -1,0 +1,1524 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <script>document.documentElement.className += " js";</script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>الطوفان سوشيال | تصميم جرافيك ودعاية وإعلان في مصر</title>
+
+  <meta name="description" content="الطوفان سوشيال لخدمات التصميم الجرافيكي والدعاية والإعلان في مصر. تصميم لوجوهات، هوية بصرية، إعلانات سوشيال ميديا وتصميم مواقع وتطبيقات.">
+  <meta name="keywords" content="الطوفان سوشيال, تصميم جرافيك في مصر, تصميم لوجو, هوية بصرية, تصميم سوشيال ميديا, دعاية وإعلان, تصميم مواقع وتطبيقات">
+  <meta name="author" content="الطوفان سوشيال">
+
+  <meta property="og:title" content="الطوفان سوشيال | تصميم جرافيك ودعاية وإعلان">
+  <meta property="og:description" content="لوجو، هوية بصرية، تصميمات سوشيال ميديا وإعلانات — من ميت غمر لكل مصر.">
+  <meta property="og:image" content="/altofan/logo.png">
+  <meta property="og:url" content="/">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="altofan/logo-round-512.png" type="image/png">
+  <link rel="apple-touch-icon" href="altofan/logo-round-512.png">
+  <meta name="theme-color" content="#080b12">
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: Arial, Tahoma, sans-serif;
+      background:
+        radial-gradient(circle at 20% 10%, rgba(87, 47, 255, .18), transparent 30%),
+        radial-gradient(circle at 80% 20%, rgba(0, 174, 255, .12), transparent 28%),
+        #070a10;
+      color: #fff;
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button,
+    input,
+    select,
+    textarea {
+      font: inherit;
+    }
+
+    img {
+      max-width: 100%;
+    }
+
+    .container {
+      width: min(1150px, 92%);
+      margin: auto;
+    }
+
+    /* HEADER */
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: rgba(7, 10, 16, .82);
+      backdrop-filter: blur(18px);
+      border-bottom: 1px solid rgba(255,255,255,.08);
+    }
+
+    .nav {
+      min-height: 92px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .brand {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 5px;
+      font-weight: 900;
+      text-align: center;
+      line-height: 1.1;
+    }
+
+    .brand img {
+      width: 46px;
+      height: 46px;
+      object-fit: contain;
+      border-radius: 50%;
+      display: block;
+    }
+
+    .brand span {
+      color: #fff;
+      font-size: 13px;
+    }
+
+    .brand small {
+      display: block;
+      color: #9ca3af;
+      font-size: 8.5px;
+      letter-spacing: .6px;
+      margin-top: 2px;
+    }
+
+    nav {
+      display: flex;
+      gap: 18px;
+      align-items: center;
+    }
+
+    nav a {
+      color: #d5d7dd;
+      font-size: 14px;
+      transition: .25s;
+    }
+
+    nav a:hover {
+      color: #7c6cff;
+    }
+
+    .nav-btn {
+      padding: 10px 17px;
+      border-radius: 12px;
+      background: linear-gradient(135deg,#633cff,#008cff);
+      color: white;
+      font-weight: bold;
+    }
+
+    .nav-login {
+      padding: 9px 15px;
+      border-radius: 12px;
+      background: rgba(255,255,255,.06);
+      border: 1px solid rgba(255,255,255,.14);
+      color: #fff;
+      font-weight: bold;
+      cursor: pointer;
+      font-size: 14px;
+    }
+
+    .nav-login:hover {
+      border-color: #7c6cff;
+    }
+
+    .nav-user {
+      position: relative;
+    }
+
+    .user-menu {
+      position: absolute;
+      top: calc(100% + 10px);
+      left: 0;
+      z-index: 1200;
+      min-width: 210px;
+      display: grid;
+      gap: 8px;
+      padding: 14px;
+      border-radius: 16px;
+      background: #0e131e;
+      border: 1px solid #262e40;
+      box-shadow: 0 20px 50px rgba(0,0,0,.55);
+      font-size: 14px;
+    }
+
+    .user-menu[hidden] {
+      display: none;
+    }
+
+    .user-menu strong {
+      color: #fff;
+      font-size: 14px;
+      overflow-wrap: anywhere;
+    }
+
+    .user-menu a {
+      color: #b9c1ff;
+    }
+
+    .user-menu button {
+      padding: 9px 12px;
+      border-radius: 10px;
+      border: 1px solid #3a4459;
+      background: #151d2b;
+      color: #fff;
+      cursor: pointer;
+      font-size: 13px;
+    }
+
+    /* HERO */
+
+    .hero {
+      min-height: 680px;
+      display: flex;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      width: 500px;
+      height: 500px;
+      background: rgba(80, 53, 255, .18);
+      filter: blur(100px);
+      border-radius: 50%;
+      right: -150px;
+      top: 50px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.15fr .85fr;
+      align-items: center;
+      gap: 50px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-text h1 {
+      font-size: clamp(42px, 7vw, 78px);
+      line-height: 1.05;
+      margin-bottom: 25px;
+      font-weight: 950;
+    }
+
+    .gradient {
+      background: linear-gradient(90deg,#8b6cff,#00c6ff);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .hero-text p {
+      color: #b8beca;
+      font-size: 18px;
+      max-width: 650px;
+      margin-bottom: 30px;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 12px;
+      flex-wrap: nowrap;
+      align-items: center;
+    }
+
+    .hero-actions .btn {
+      white-space: nowrap;
+      padding: 14px 20px;
+    }
+
+    .btn {
+      border: 0;
+      cursor: pointer;
+      padding: 14px 22px;
+      border-radius: 14px;
+      font-weight: 800;
+      transition: .25s;
+      display: inline-block;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg,#6946ff,#008dff);
+      color: white;
+      box-shadow: 0 10px 35px rgba(79,65,255,.25);
+    }
+
+    .btn-secondary {
+      background: rgba(255,255,255,.06);
+      border: 1px solid rgba(255,255,255,.1);
+      color: white;
+    }
+
+    .btn:hover {
+      transform: translateY(-3px);
+    }
+
+    .hero-logo {
+      display: flex;
+      justify-content: center;
+    }
+
+    .hero-brand {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 12px;
+    }
+
+    .hero-brand img {
+      width: min(300px, 78vw);
+      height: auto;
+      border-radius: 50%;
+      display: block;
+      filter: drop-shadow(0 25px 60px rgba(88,70,255,.35));
+    }
+
+    .hero-brand-name {
+      color: #fff;
+      font-size: clamp(22px, 2.4vw, 30px);
+      font-weight: 900;
+      letter-spacing: .5px;
+    }
+
+    .hero-brand-tag {
+      font-size: 10.5px;
+      letter-spacing: 2.4px;
+      color: #6f7683;
+      margin-top: -4px;
+    }
+
+    /* SECTIONS */
+
+    section {
+      padding: 90px 0;
+    }
+
+    .section-title {
+      text-align: center;
+      margin-bottom: 45px;
+    }
+
+    .section-title h2 {
+      font-size: clamp(30px,5vw,48px);
+      margin-bottom: 10px;
+    }
+
+    .section-title p {
+      color: #969daa;
+    }
+
+    /* SERVICES */
+
+    .services {
+      display: grid;
+      grid-template-columns: repeat(3,1fr);
+      gap: 18px;
+    }
+
+    .card {
+      padding: 28px;
+      border-radius: 22px;
+      background: rgba(255,255,255,.045);
+      border: 1px solid rgba(255,255,255,.08);
+      transition: .3s;
+    }
+
+    .card:hover {
+      transform: translateY(-7px);
+      border-color: rgba(112,87,255,.5);
+      background: rgba(255,255,255,.07);
+    }
+
+    .icon {
+      width: 52px;
+      height: 52px;
+      display: grid;
+      place-items: center;
+      border-radius: 15px;
+      background: linear-gradient(135deg,#6845ff,#008dff);
+      font-size: 24px;
+      margin-bottom: 18px;
+    }
+
+    .card h3 {
+      margin-bottom: 9px;
+      font-size: 21px;
+    }
+
+    .card p {
+      color: #9da4b1;
+      font-size: 14px;
+    }
+
+    .card-price {
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid rgba(255,255,255,.08);
+      color: #b9b2ff;
+      font-weight: 800;
+      font-size: 15px;
+    }
+
+    /* PROJECTS */
+
+    .project-grid {
+      display: grid;
+      grid-template-columns: repeat(3,1fr);
+      gap: 18px;
+    }
+
+    .project-card {
+      display: flex;
+      flex-direction: column;
+      padding: 26px;
+      border-radius: 22px;
+      background: rgba(255,255,255,.045);
+      border: 1px solid rgba(255,255,255,.08);
+      transition: .3s;
+    }
+
+    .project-card:hover {
+      transform: translateY(-6px);
+      border-color: rgba(112,87,255,.5);
+      background: rgba(255,255,255,.07);
+    }
+
+    .project-card h3 {
+      font-size: 19px;
+      margin-bottom: 8px;
+    }
+
+    .project-card p {
+      color: #9da4b1;
+      font-size: 14px;
+      flex: 1;
+    }
+
+    .project-price {
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px solid rgba(255,255,255,.08);
+      color: #b9b2ff;
+      font-weight: 800;
+      font-size: 16px;
+      line-height: 1.6;
+    }
+
+    .project-card .btn {
+      margin-top: 14px;
+      width: 100%;
+      text-align: center;
+      font-size: 15px;
+    }
+
+    /* PRICE CALCULATOR */
+
+    .calculator {
+      max-width: 700px;
+      margin: auto;
+      padding: 30px;
+      border-radius: 25px;
+      background: rgba(255,255,255,.045);
+      border: 1px solid rgba(255,255,255,.08);
+    }
+
+    .form-group {
+      margin-bottom: 18px;
+    }
+
+    .form-group label {
+      display: block;
+      margin-bottom: 8px;
+      color: #c9ccd3;
+      font-weight: bold;
+    }
+
+    select,
+    input,
+    textarea {
+      width: 100%;
+      padding: 14px;
+      border-radius: 13px;
+      background: #10151f;
+      border: 1px solid #252b37;
+      color: white;
+      outline: none;
+    }
+
+    select:focus,
+    input:focus,
+    textarea:focus {
+      border-color: #6a5bff;
+    }
+
+    .result {
+      margin-top: 20px;
+      padding: 18px;
+      text-align: center;
+      border-radius: 15px;
+      background: rgba(92,65,255,.12);
+      border: 1px solid rgba(104,75,255,.3);
+      font-size: 20px;
+      font-weight: 900;
+    }
+
+    .result small {
+      display: block;
+      font-size: 12px;
+      font-weight: normal;
+      color: #a7aebd;
+      margin-top: 6px;
+    }
+
+    .result .btn {
+      margin-top: 14px;
+      font-size: 15px;
+    }
+
+    /* ASSISTANT */
+
+    .assistant {
+      max-width: 850px;
+      margin: auto;
+    }
+
+    .chat-box {
+      min-height: 180px;
+      padding: 25px;
+      border-radius: 20px;
+      background: rgba(255,255,255,.045);
+      border: 1px solid rgba(255,255,255,.08);
+      margin-bottom: 18px;
+    }
+
+    .bot-message {
+      color: #dce1eb;
+    }
+
+    .bot-message strong {
+      color: #a99bff;
+    }
+
+    .assistant-options {
+      display: grid;
+      grid-template-columns: repeat(2,1fr);
+      gap: 12px;
+    }
+
+    .assistant-options button {
+      padding: 16px;
+      background: #111722;
+      color: white;
+      border: 1px solid #252d3a;
+      border-radius: 14px;
+      cursor: pointer;
+      transition: .25s;
+      text-align: right;
+    }
+
+    .assistant-options button:hover {
+      border-color: #735bff;
+      transform: translateY(-2px);
+    }
+
+    /* CONTACT */
+
+    .contact-box {
+      text-align: center;
+      padding: 50px 25px;
+      border-radius: 30px;
+      background:
+        linear-gradient(135deg,rgba(104,69,255,.18),rgba(0,150,255,.08)),
+        rgba(255,255,255,.04);
+      border: 1px solid rgba(255,255,255,.1);
+    }
+
+    .contact-box h2 {
+      font-size: clamp(30px,5vw,48px);
+      margin-bottom: 12px;
+    }
+
+    .contact-box p {
+      color: #a7adb8;
+      margin-bottom: 25px;
+    }
+
+    /* FOOTER */
+
+    .footer-brand {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .footer-logo {
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .footer-name {
+      color: #fff;
+      font-weight: 900;
+      font-size: 15px;
+    }
+
+    .footer-tag {
+      font-size: 10px;
+      letter-spacing: 2px;
+      color: #6f7683;
+    }
+
+    .footer-copy {
+      margin-top: 8px;
+    }
+
+    footer {
+      padding: 35px 0;
+      border-top: 1px solid rgba(255,255,255,.07);
+      color: #8d94a0;
+      text-align: center;
+      font-size: 13px;
+    }
+
+    /* FLOATING BUTTONS */
+
+    a.whatsapp {
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      z-index: 2000;
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #25d366;
+      color: white;
+      box-shadow: 0 10px 30px rgba(0,0,0,.35);
+    }
+
+    a.whatsapp svg {
+      width: 30px;
+      height: 30px;
+      margin: 0;
+    }
+
+    #altofan-store-link {
+      position: fixed;
+      left: 18px;
+      bottom: 18px;
+      z-index: 2000;
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg,#6946ff,#008dff);
+      color: #fff;
+      box-shadow: 0 10px 30px rgba(0,0,0,.35);
+      transition: transform .25s;
+    }
+
+    #altofan-store-link:hover {
+      transform: translateY(-3px);
+    }
+
+    #altofan-store-link svg {
+      width: 28px;
+      height: 28px;
+      margin: 0;
+    }
+
+    #installBtn {
+      display: none;
+      position: fixed;
+      right: 18px;
+      bottom: 86px;
+      z-index: 2000;
+      padding: 10px 16px;
+      border-radius: 30px;
+      font-size: 13px;
+    }
+
+    /* MODALS */
+
+    .modal {
+      position: fixed;
+      inset: 0;
+      z-index: 5000;
+      background: rgba(3,6,12,.78);
+      backdrop-filter: blur(6px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+    }
+
+    .modal[hidden] {
+      display: none;
+    }
+
+    .modal-box {
+      width: min(460px, 100%);
+      max-height: 92vh;
+      overflow-y: auto;
+      background: #0e131e;
+      border: 1px solid #262e40;
+      border-radius: 22px;
+      padding: 26px;
+      position: relative;
+      box-shadow: 0 30px 80px rgba(0,0,0,.6);
+    }
+
+    .modal-box h3 {
+      font-size: 22px;
+      margin-bottom: 6px;
+    }
+
+    .modal-sub {
+      color: #9aa2b1;
+      font-size: 14px;
+      margin-bottom: 18px;
+    }
+
+    /* فورم الطلب: أعرض، وخانتين جنب بعض */
+    .modal-box-wide {
+      width: min(700px, 100%);
+      padding: 22px 26px 20px;
+    }
+
+    .modal-box-wide h3 {
+      font-size: 20px;
+    }
+
+    .modal-box-wide .modal-sub {
+      margin-bottom: 12px;
+      font-size: 13px;
+    }
+
+    .modal-box-wide .order-summary {
+      margin-bottom: 12px;
+      padding: 11px 14px;
+    }
+
+    .modal-box-wide .btn {
+      margin-top: 2px;
+    }
+
+    .modal-box-wide input,
+    .modal-box-wide select {
+      padding: 10px 12px;
+      border-radius: 11px;
+    }
+
+    .modal-box-wide .form-error {
+      min-height: 15px;
+      margin-top: 6px;
+      font-size: 12.5px;
+    }
+
+    .modal-box-wide .form-hint {
+      margin-top: 8px;
+      font-size: 11.5px;
+    }
+
+    .modal-box-wide label {
+      font-size: 13px;
+      margin-bottom: 5px;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      column-gap: 16px;
+    }
+
+    #order-fields {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      column-gap: 16px;
+    }
+
+    .form-grid .form-group,
+    #order-fields .form-group {
+      margin-bottom: 11px;
+    }
+
+    .modal-box-wide textarea {
+      min-height: 48px;
+      padding: 9px 12px;
+      resize: vertical;
+    }
+
+    .span-2 {
+      grid-column: 1 / -1;
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 1px solid #2b3446;
+      background: #131a26;
+      color: #cfd4de;
+      font-size: 20px;
+      line-height: 1;
+      cursor: pointer;
+    }
+
+    .modal .form-group label {
+      font-size: 14px;
+    }
+
+    .modal .btn {
+      width: 100%;
+      margin-top: 6px;
+    }
+
+    .form-error {
+      color: #ff8b8b;
+      font-size: 13px;
+      min-height: 18px;
+      margin-top: 10px;
+    }
+
+    .form-hint {
+      color: #8b93a3;
+      font-size: 12px;
+      margin-top: 12px;
+      text-align: center;
+    }
+
+    .order-summary {
+      background: #121926;
+      border: 1px solid #232c3d;
+      border-radius: 14px;
+      padding: 14px 16px;
+      margin-bottom: 18px;
+      font-size: 14px;
+    }
+
+    .order-summary b {
+      color: #b9b2ff;
+    }
+
+    /* STORE */
+
+    #altofan-store {
+      direction: rtl;
+      padding: 65px 18px;
+      margin: 35px auto;
+      max-width: 1200px;
+      color: #f5f7ff;
+    }
+
+    #altofan-store * {
+      box-sizing: border-box;
+    }
+
+    #altofan-store .store-head {
+      text-align: center;
+      margin-bottom: 32px;
+    }
+
+    #altofan-store .store-badge {
+      display: inline-block;
+      padding: 7px 14px;
+      border-radius: 30px;
+      border: 1px solid #5b68ff;
+      color: #b9c1ff;
+      font-size: 13px;
+    }
+
+    #altofan-store h2 {
+      font-size: clamp(28px,5vw,42px);
+      margin: 18px 0 10px;
+    }
+
+    #altofan-store .store-desc {
+      color: #aeb5c8;
+      line-height: 1.9;
+    }
+
+    #altofan-store .store-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit,minmax(230px,1fr));
+      gap: 18px;
+      margin-top: 30px;
+    }
+
+    #altofan-store .store-card {
+      background: linear-gradient(145deg,#171c2b,#0d111c);
+      border: 1px solid #292f45;
+      border-radius: 20px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      min-height: 280px;
+      transition: transform .2s,border-color .2s;
+    }
+
+    #altofan-store .store-card:hover {
+      transform: translateY(-4px);
+      border-color: #6975ff;
+    }
+
+    #altofan-store .store-icon {
+      font-size: 34px;
+      margin-bottom: 15px;
+    }
+
+    #altofan-store .store-card h3 {
+      margin: 0 0 12px;
+      font-size: 21px;
+    }
+
+    #altofan-store .store-card p {
+      color: #aeb5c8;
+      line-height: 1.8;
+      flex: 1;
+    }
+
+    #altofan-store .store-price {
+      font-size: 18px;
+      font-weight: 800;
+      color: #b9b2ff;
+      margin: 12px 0 18px;
+      line-height: 1.5;
+    }
+
+    #altofan-store .store-btn {
+      display: block;
+      width: 100%;
+      text-align: center;
+      padding: 12px 15px;
+      border-radius: 12px;
+      background: #5965f2;
+      color: white;
+      font-weight: 700;
+      border: 0;
+      cursor: pointer;
+      transition: .2s;
+    }
+
+    #altofan-store .store-btn:hover {
+      background: #707aff;
+    }
+
+    #altofan-store .store-note {
+      margin-top: 24px;
+      text-align: center;
+      color: #aeb5c8;
+      font-size: 13px;
+      line-height: 1.8;
+    }
+
+    /* MOBILE */
+
+    @media(max-width:800px) {
+
+      nav {
+        display: none;
+      }
+
+      .hero {
+        min-height: auto;
+        padding: 70px 0;
+      }
+
+      .hero-grid {
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+
+      .hero-text p {
+        margin-left: auto;
+        margin-right: auto;
+      }
+
+      .hero-actions {
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+
+      .hero-actions .btn {
+        padding: 12px 13px;
+        font-size: 13.5px;
+      }
+
+      .hero-brand img {
+        width: 190px;
+      }
+
+      .hero-brand {
+        gap: 9px;
+      }
+
+      footer {
+        padding-bottom: 150px;
+      }
+
+      .services,
+      .project-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .form-grid,
+      #order-fields {
+        grid-template-columns: 1fr;
+      }
+
+      .assistant-options {
+        grid-template-columns: 1fr;
+      }
+
+      section {
+        padding: 65px 0;
+      }
+
+      .brand small {
+        display: none;
+      }
+
+      .brand img {
+        width: 44px;
+        height: 44px;
+      }
+
+      .nav {
+        min-height: 68px;
+        gap: 10px;
+      }
+
+      .nav-login {
+        padding: 8px 13px;
+        font-size: 13px;
+      }
+    }
+
+    /* ===== EFFECTS ===== */
+
+    /* خلفية متحركة خفيفة جداً — transform بس، مفيش canvas */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: -18%;
+      z-index: -1;
+      pointer-events: none;
+      background:
+        radial-gradient(closest-side, rgba(105,70,255,.16), transparent 72%) 18% 18%/58% 58% no-repeat,
+        radial-gradient(closest-side, rgba(0,141,255,.12), transparent 72%) 82% 72%/62% 62% no-repeat;
+      animation: bgDrift 48s ease-in-out infinite alternate;
+      will-change: transform;
+    }
+
+    @keyframes bgDrift {
+      0%   { transform: translate3d(-2%,-1%,0) scale(1); }
+      50%  { transform: translate3d(2%,2%,0) scale(1.07); }
+      100% { transform: translate3d(-1%,3%,0) scale(1.03); }
+    }
+
+    /* ظهور تدريجي للأقسام (بيتفعّل بس لما الجافاسكريبت يشتغل) */
+    .js .reveal {
+      opacity: 0;
+      transform: translate3d(0,22px,0);
+      transition: opacity .65s ease, transform .65s cubic-bezier(.22,.61,.36,1);
+    }
+
+    .js .reveal.in {
+      opacity: 1;
+      transform: none;
+    }
+
+    /* الكروت: رفع خفيف + وهج وحدود مضيئة */
+    .card,
+    .project-card,
+    #altofan-store .store-card,
+    .assistant-options button {
+      transition: transform .25s ease, border-color .25s ease,
+                  background .25s ease, box-shadow .25s ease;
+    }
+
+    .card:hover,
+    .project-card:hover {
+      box-shadow: 0 18px 50px rgba(0,0,0,.45),
+                  0 0 0 1px rgba(124,108,255,.35),
+                  0 0 34px rgba(105,70,255,.28);
+    }
+
+    #altofan-store .store-card:hover {
+      box-shadow: 0 14px 40px rgba(0,0,0,.4),
+                  0 0 28px rgba(105,70,255,.25);
+    }
+
+    /* الأزرار الأساسية: توهج + انتقال لوني + ضغط */
+    .btn {
+      border: 1px solid transparent;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg,#6946ff,#008dff,#6946ff);
+      background-size: 200% 200%;
+      background-position: 0% 50%;
+      transition: transform .25s ease, box-shadow .25s ease, background-position .45s ease;
+    }
+
+    .btn-primary:hover {
+      background-position: 100% 50%;
+      box-shadow: 0 16px 45px rgba(79,65,255,.5),
+                  0 0 26px rgba(0,141,255,.35);
+    }
+
+    .btn:active {
+      transform: translateY(0) scale(.97);
+    }
+
+    #altofan-store .store-btn:hover {
+      box-shadow: 0 10px 26px rgba(89,101,242,.45);
+    }
+
+    @media(prefers-reduced-motion:reduce) {
+      * {
+        transition: none !important;
+        animation: none !important;
+        scroll-behavior: auto !important;
+      }
+
+      .js .reveal {
+        opacity: 1 !important;
+        transform: none !important;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <div class="container nav">
+
+    <a href="#home" class="brand">
+      <img src="altofan/logo-round-512.png" alt="شعار الطوفان سوشيال" width="52" height="52">
+      <span>
+        الطوفان سوشيال
+        <small>DESIGN • CREATE • INSPIRE</small>
+      </span>
+    </a>
+
+    <nav>
+      <a href="#services">الخدمات</a>
+      <a href="#projects">المشاريع</a>
+      <a href="#calculator">الأسعار</a>
+      <a href="#assistant">مساعد الخدمة</a>
+      <a href="#altofan-store">المتجر</a>
+      <a href="#contact" class="nav-btn">تواصل معنا</a>
+    </nav>
+
+    <div class="nav-user">
+      <button type="button" class="nav-login" id="altofan-login-btn" hidden>دخول</button>
+
+      <div class="user-menu" id="altofan-user-menu" hidden>
+        <strong id="altofan-user-name"></strong>
+        <a href="admin.html" id="altofan-admin-link" hidden>لوحة التحكم</a>
+        <button type="button" id="altofan-logout">تسجيل الخروج</button>
+      </div>
+    </div>
+
+  </div>
+</header>
+
+<main>
+
+<section class="hero" id="home">
+  <div class="container hero-grid">
+
+    <div class="hero-text">
+
+      <h1>
+        أهلاً وسهلاً بكم في
+        <span class="gradient">الطوفان سوشيال</span>
+      </h1>
+
+      <p>
+        بنحوّل فكرتك لتصميم قوي وهوية مميزة وحضور محترم،
+        يخلّي البراند بتاعك يعمل طوفان على السوشيال ميديا.
+      </p>
+
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#services">شوف خدماتنا</a>
+        <a class="btn btn-secondary" href="#altofan-store">اطلب باقتك</a>
+        <a class="btn btn-secondary" href="https://wa.me/201206623499" target="_blank" rel="noopener">التواصل مع الدعم</a>
+      </div>
+
+    </div>
+
+    <div class="hero-logo">
+      <div class="hero-brand">
+        <img src="altofan/logo-round-512.png" alt="شعار الطوفان سوشيال" width="300" height="300">
+        <div class="hero-brand-name">الطوفان سوشيال</div>
+        <div class="hero-brand-tag">DESIGN • CREATE • INSPIRE</div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<section id="services">
+
+  <div class="container">
+
+    <div class="section-title">
+      <h2>خدماتنا</h2>
+      <p>كل اللي البراند محتاجه عشان يظهر بشكل احترافي</p>
+    </div>
+
+    <div class="services">
+
+      <div class="card">
+        <div class="icon">🎨</div>
+        <h3>تصميم جرافيك</h3>
+        <p>بوسترات وإعلانات ومطبوعات جاهزة للنشر.</p>
+        <div class="card-price" data-price-of="poster"></div>
+      </div>
+
+      <div class="card">
+        <div class="icon">💎</div>
+        <h3>تصميم لوجو</h3>
+        <p>لوجو يعبّر عن هوية ونشاط البراند، ويفضل معاه في كل مكان.</p>
+        <div class="card-price" data-price-of="logo"></div>
+      </div>
+
+      <div class="card">
+        <div class="icon">📱</div>
+        <h3>إدارة سوشيال ميديا</h3>
+        <p>تصميم ونشر ومتابعة محتوى صفحتك.</p>
+        <div class="card-price" data-price-of="social-week,social-month"></div>
+      </div>
+
+      <div class="card">
+        <div class="icon">📢</div>
+        <h3>إعلانات ممولة</h3>
+        <p>إدارة إعلان ممول على صفحتك لمدة 3 أيام.</p>
+        <div class="card-price" data-price-of="paid-ad"></div>
+      </div>
+
+      <div class="card">
+        <div class="icon">🪪</div>
+        <h3>هوية بصرية</h3>
+        <p>هوية كاملة ومتناسقة: لوجو، ألوان، كروت ومطبوعات.</p>
+        <div class="card-price" data-price-of="brand"></div>
+      </div>
+
+      <div class="card">
+        <div class="icon">🌐</div>
+        <h3>مواقع وتطبيقات</h3>
+        <p>موقع باسمك، متجر أونلاين، أو تطبيق موبايل.</p>
+        <div class="card-price" data-price-of="website,app"></div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+
+  <div class="container">
+
+    <div class="section-title">
+      <h2>إيه اللي بنعمله</h2>
+      <p>مشاريع رقمية كاملة، بأسعار البداية واضحة من الأول</p>
+    </div>
+
+    <div class="project-grid" id="project-grid"></div>
+
+  </div>
+</section>
+
+<section id="assistant">
+
+  <div class="container assistant">
+
+    <div class="section-title">
+      <h2>🤖 مساعد اختيار الخدمة</h2>
+      <p>جاوب على سؤال واحد وإحنا نقولك تبدأ منين</p>
+    </div>
+
+    <div class="chat-box">
+      <div id="assistantMessage" class="bot-message">
+        أهلاً بيك 👋<br>
+        إيه اللي محتاجه لبراندك؟
+      </div>
+    </div>
+
+    <div class="assistant-options">
+
+      <button type="button" onclick="assistantAnswer('logo')">
+        🎯 محتاج لوجو
+      </button>
+
+      <button type="button" onclick="assistantAnswer('social')">
+        📱 محتاج تصميمات سوشيال
+      </button>
+
+      <button type="button" onclick="assistantAnswer('brand')">
+        💎 محتاج هوية كاملة
+      </button>
+
+      <button type="button" onclick="assistantAnswer('ads')">
+        📢 محتاج إعلان
+      </button>
+
+    </div>
+
+  </div>
+</section>
+
+<section id="calculator">
+
+  <div class="container">
+
+    <div class="section-title">
+      <h2>💰 حاسبة الأسعار</h2>
+      <p>احسب سعر تقديري للخدمة اللي محتاجها</p>
+    </div>
+
+    <div class="calculator">
+
+      <div class="form-group">
+        <label for="service">الخدمة</label>
+
+        <select id="service">
+          <option value="">جاري تحميل الخدمات...</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="quantity">الكمية</label>
+        <input id="quantity" type="number" min="1" max="100" step="1" value="1" inputmode="numeric">
+      </div>
+
+      <button class="btn btn-primary" type="button" onclick="calculatePrice()">
+        احسب السعر
+      </button>
+
+      <div class="result" id="priceResult" aria-live="polite">
+        اختار الخدمة والكمية، واضغط «احسب السعر».
+        <small>الأسعار بتاعة الحد الأدنى، والسعر النهائي بنتفق عليه قبل ما نبدأ.</small>
+      </div>
+
+      <div id="calculator-order-wrap" style="margin-top:14px;text-align:center" hidden>
+        <button class="btn btn-primary" type="button" id="calculator-order">
+          اطلب السعر ده على واتساب
+        </button>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+
+  <div class="container">
+
+    <div class="contact-box">
+
+      <h2>جاهز نعمل طوفان؟ 🌊</h2>
+
+      <p>
+        ابعتلنا فكرتك وخلّينا نحوّلها لتصميم يليق بالبراند بتاعك.
+      </p>
+
+      <a
+        class="btn btn-primary"
+        href="https://wa.me/201206623499?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%AD%D8%A7%D8%A8%D8%A8%20%D8%A3%D8%B3%D8%AA%D9%81%D8%B3%D8%B1%20%D8%B9%D9%86%20%D8%AE%D8%AF%D9%85%D8%A7%D8%AA%20%D8%A7%D9%84%D8%B7%D9%88%D9%81%D8%A7%D9%86%20%D8%B3%D9%88%D8%B4%D9%8A%D8%A7%D9%84"
+        target="_blank"
+        rel="noopener">
+        تواصل معنا على واتساب
+      </a>
+
+    </div>
+
+  </div>
+
+</section>
+
+<!-- المتجر -->
+<section id="altofan-store">
+  <div class="store-head">
+    <span class="store-badge">متجر الطوفان</span>
+    <h2>اختار خدمتك وابدأ مشروعك 🚀</h2>
+    <p class="store-desc">
+      حلول تصميم وهوية بصرية تساعدك تبني براند مميز وتظهر باحترافية.
+    </p>
+  </div>
+
+  <div id="altofan-store-grid" class="store-grid">
+    <noscript>
+      <p style="color:#aeb5c8">شغّل الجافاسكريبت في المتصفح عشان تشوف الأسعار وتطلب.</p>
+    </noscript>
+  </div>
+
+  <p class="store-note">
+    الأسعار اللي مكتوب عليها «من» أو «تبدأ من» بتتحدد نهائيًا بعد ما نعرف المطلوب بالظبط.
+    الطلب مش بيتأكد غير بعد الاتفاق والدفع.
+  </p>
+</section>
+
+</main>
+
+<footer>
+  <div class="container footer-brand">
+    <img class="footer-logo" src="altofan/logo-round-512.png" alt="شعار الطوفان سوشيال" width="64" height="64">
+    <div class="footer-name">الطوفان سوشيال</div>
+    <div class="footer-tag">DESIGN • CREATE • INSPIRE</div>
+    <div class="footer-copy">© 2026 الطوفان سوشيال — ميت غمر، الدقهلية</div>
+  </div>
+</footer>
+
+<a class="whatsapp" href="https://wa.me/201206623499" target="_blank" rel="noopener" aria-label="كلمنا على واتساب">
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="30" height="30" aria-hidden="true">
+    <path fill="#fff" d="M16 .5A15.3 15.3 0 0 0 2.8 23.5L.7 31.3l8-2.1A15.5 15.5 0 1 0 16 .5z"/>
+    <path fill="#25D366" d="M16 3.1A12.8 12.8 0 0 0 5 22.5l.4.7-1.2 4.5 4.6-1.2.7.4A12.8 12.8 0 1 0 16 3.1z"/>
+    <path fill="#fff" d="M23.2 19.1c-.4-.2-2.1-1-2.4-1.1-.3-.1-.6-.2-.8.2-.3.4-.9 1.1-1.1 1.3-.2.2-.4.3-.8.1-.4-.2-1.5-.6-2.9-1.8-1.1-1-1.8-2.1-2-2.5-.2-.4 0-.6.2-.8l.5-.6c.2-.2.2-.4.3-.6.1-.2 0-.5 0-.6l-1.1-2.6c-.3-.7-.6-.6-.8-.6h-.7c-.2 0-.6.1-.9.4-.3.4-1.2 1.2-1.2 2.9s1.2 3.3 1.4 3.5c.2.2 2.4 3.7 5.9 5.1.8.3 1.4.5 1.9.6.8.3 1.5.2 2.1.1.7-.1 2.1-.9 2.4-1.7.3-.8.3-1.5.2-1.7-.1-.2-.3-.3-.7-.5z"/>
+  </svg>
+</a>
+
+<a id="altofan-store-link" href="#altofan-store" aria-label="اطلب تصميم أو اشتري">
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <path d="M5.5 8h13l1 12.5h-15L5.5 8z"/>
+    <path d="M9 8V6.3a3 3 0 0 1 6 0V8"/>
+  </svg>
+</a>
+
+<button id="installBtn" class="btn btn-primary" type="button">
+  📱 ثبّت التطبيق
+</button>
+
+<!-- ===================== نافذة الطلب ===================== -->
+<div class="modal" id="order-modal" hidden role="dialog" aria-modal="true" aria-labelledby="order-title">
+  <div class="modal-box modal-box-wide">
+    <button type="button" class="modal-close" data-close="order-modal" aria-label="إغلاق">×</button>
+
+    <h3 id="order-title">اطلب الخدمة</h3>
+    <p class="modal-sub">جاوب على الأسئلة اللي تخص طلبك، وهنكمّل معاك على واتساب.</p>
+
+    <div class="order-summary" id="order-summary"></div>
+
+    <form id="order-form" novalidate>
+      <div class="form-grid">
+        <div class="form-group">
+          <label for="order-name">الاسم *</label>
+          <input id="order-name" name="name" type="text" autocomplete="name" required placeholder="اسمك">
+        </div>
+
+        <div class="form-group">
+          <label for="order-phone">رقم الموبايل</label>
+          <input id="order-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="01xxxxxxxxx">
+        </div>
+      </div>
+
+      <div id="order-fields"></div>
+
+      <div class="form-group span-2">
+        <label for="order-note">أي حاجة تانية تحب تضيفها؟ (اختياري)</label>
+        <textarea id="order-note" name="note" rows="2" placeholder="ميعاد التسليم، ملاحظات..."></textarea>
+      </div>
+
+      <div class="form-error" id="order-error" role="alert"></div>
+
+      <button class="btn btn-primary" type="submit">كمّل على واتساب</button>
+      <p class="form-hint">الطلب مش بيتأكد غير بعد ما نتفق ونستلم الدفع.</p>
+    </form>
+  </div>
+</div>
+
+<!-- ===================== نافذة الدخول ===================== -->
+<div class="modal" id="auth-modal" hidden role="dialog" aria-modal="true" aria-labelledby="auth-title">
+  <div class="modal-box">
+    <button type="button" class="modal-close" data-close="auth-modal" aria-label="إغلاق">×</button>
+
+    <h3 id="auth-title">تسجيل الدخول</h3>
+    <p class="modal-sub" id="auth-sub">ادخل ببريدك وكلمة المرور.</p>
+
+    <form id="auth-form" novalidate>
+      <div class="form-group" id="auth-name-group" hidden>
+        <label for="auth-name">الاسم</label>
+        <input id="auth-name" type="text" autocomplete="name" placeholder="اسمك">
+      </div>
+
+      <div class="form-group">
+        <label for="auth-email">البريد الإلكتروني</label>
+        <input id="auth-email" type="email" autocomplete="email" required placeholder="name@example.com">
+      </div>
+
+      <div class="form-group">
+        <label for="auth-password">كلمة المرور</label>
+        <input id="auth-password" type="password" autocomplete="current-password" required placeholder="••••••••">
+      </div>
+
+      <div class="form-error" id="auth-error" role="alert"></div>
+
+      <button class="btn btn-primary" type="submit" id="auth-submit">دخول</button>
+
+      <p class="form-hint">
+        <a href="#" id="auth-switch">معندكش حساب؟ اعمل حساب</a>
+        <br>
+        <a href="reset-password.html" id="auth-forgot">نسيت كلمة المرور؟</a>
+      </p>
+    </form>
+  </div>
+</div>
+
+<script src="supabase.js"></script>
+<script src="auth.js"></script>
+<script src="app.js"></script>
+
+</body>
+</html>

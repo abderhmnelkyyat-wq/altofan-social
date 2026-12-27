@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+# بعد ما تربط الدومين بتاعك، ضيف السطر ده تحت (وغيّر الدومين):
+# Sitemap: https://your-domain.com/sitemap.xml
