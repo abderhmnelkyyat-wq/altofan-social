@@ -2,7 +2,7 @@
 
 موقع الطوفان سوشيال للدعاية والإعلان والتصميم — تصميم جرافيك، لوجو، هوية بصرية، إدارة سوشيال ميديا وإعلانات ممولة.
 
-- الموقع: https://abderhmnelkyyat-wq.github.io/altofansocial1/
+- الموقع: https://abderhmnelkyyat-wq.github.io/altofan-social/
 - التواصل: واتساب من الموقع نفسه
 
 ## الملفات
