@@ -15,6 +15,7 @@
     return document.getElementById(id);
   };
 
+  // بيانات العميل في الذاكرة بس — مفيش localStorage ولا أي تخزين على جهازه.
   var state = {
     type: "",
     idea: "",

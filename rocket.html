@@ -71,6 +71,8 @@
     <p class="rk-examples-label">مش عارف تبدأ منين؟ اختار مثال وقعدّله:</p>
     <div class="rk-examples" id="rk-examples"></div>
 
+    <p class="rk-privacy">🔒 فكرتك وبياناتك بتفضل على جهازك — مبنحفظش أي حاجة ومفيش حاجة بتترفع على النت.</p>
+
     <p class="rk-error" id="rk-idea-error" role="alert"></p>
 
     <div class="rk-actions">
@@ -97,16 +99,16 @@
     <h2>شوية تفاصيل</h2>
     <p class="sub" id="rk-details-sub">الأسئلة دي بتخلي التنفيذ يطلع على مقاسك.</p>
 
-    <form id="rk-form" novalidate>
+    <form id="rk-form" novalidate autocomplete="off">
       <div class="rk-grid">
         <div class="rk-field">
           <label for="rk-client">اسمك <span class="req">*</span></label>
-          <input id="rk-client" type="text" autocomplete="name" placeholder="اسمك">
+          <input id="rk-client" type="text" autocomplete="off" placeholder="اسمك">
         </div>
 
         <div class="rk-field">
           <label for="rk-phone">رقم الموبايل / واتساب <span class="req">*</span></label>
-          <input id="rk-phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="01xxxxxxxxx">
+          <input id="rk-phone" type="tel" inputmode="tel" autocomplete="off" placeholder="01xxxxxxxxx">
         </div>
       </div>
 
@@ -178,6 +180,15 @@
       </p>
     </div>
 
+    <div class="rk-rule">
+      <strong>قبل ما تبعت، اعرف:</strong>
+      <ul>
+        <li>التنفيذ بيتسلّم بعد تأكيد الدفع.</li>
+        <li>كل طلب بيتراجع من الإدارة الأول قبل ما يتبعتلك.</li>
+        <li>المعاينة اللي فوق على شاشتك إنت بس — مفيش أي حاجة بتترفع أو بتتنشر على النت.</li>
+      </ul>
+    </div>
+
     <div class="rk-actions">
       <button type="button" class="btn btn-ghost" data-back="3">→ عدّل التفاصيل</button>
       <button type="button" class="btn btn-ghost" id="rk-restart">↺ ابدأ من الأول</button>
@@ -189,6 +200,8 @@
 <footer>
   <div class="wrap">
     © 2026 الطوفان سوشيال — ميت غمر، الدقهلية
+    <br>
+    التنفيذ بيتسلّم بعد تأكيد الدفع، وكل طلب بيتراجع من الإدارة الأول.
     <br>
     <a href="index.html">رجوع للموقع الرئيسي</a>
   </div>
