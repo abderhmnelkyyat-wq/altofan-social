@@ -81,7 +81,7 @@
     button.dataset.state = "in";
 
     const nameBox = $("altofan-user-name");
-    if (nameBox) nameBox.textContent = name + (isAdmin ? " (أدمن)" : "");
+    if (nameBox) nameBox.textContent = isAdmin ? "حساب الأدمن" : name;
 
     if (isAdmin) adminLink();
   }
@@ -203,6 +203,15 @@
 
     const logout = $("altofan-logout");
     if (logout) logout.addEventListener("click", signOut);
+
+    // مفيش استرجاع باسورد أوتوماتيك؛ بنوجّه العميل للدعم على واتساب
+    const forgot = $("auth-forgot");
+    if (forgot) {
+      forgot.href = "https://wa.me/201206623499?text=" + encodeURIComponent("نسيت كلمة المرور بتاعة حسابي على الطوفان سوشيال");
+      forgot.textContent = "نسيت كلمة المرور؟ كلّمنا";
+      forgot.target = "_blank";
+      forgot.rel = "noopener";
+    }
 
     refreshSession();
   }
