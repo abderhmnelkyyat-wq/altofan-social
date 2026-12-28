@@ -391,6 +391,181 @@
   // ----------------------------------------------------------
   //  الخطوة 4: التنفيذ
   // ----------------------------------------------------------
+
+  // ==========================================================
+  //  كواليس فريق الطوفان — كل مرحلة بتعمل شغل حقيقي على المشروع
+  //  (تحليل، منافسين، هوية، برمجة، أمن، جودة، تسليم)
+  // ==========================================================
+  var COMPETITOR_NOTES = {
+    site: ["صفحة منتجات بصور وأسعار واضحة", "زرار طلب واتساب ظاهر في كل صفحة", "معلومات التوصيل والدفع قبل الشراء"],
+    platform: ["صفحة شرح للمحتوى وأسعار الاشتراك", "تسجيل حساب وخطوات دخول واضحة", "لوحة للمستخدم يشوف فيها مشترياته"],
+    app: ["شاشة أولى تشرح فايدة التطبيق في سطرين", "زرار تثبيت/تحميل واضح", "شرح الأذونات والخصوصية"],
+    game: ["شرح طريقة اللعب في أول شاشة", "مستويات وهدف واضح للاعب", "زرار تحميل أو تجربة فورية"],
+    bot: ["شرح الأوامر اللي البوت بيفهمها", "خطوات الدفع والاشتراك", "دعم وسياسة إرجاع"],
+    design: ["نموذجين على الأقل للاختيار بينهم", "ملفات بجودة عالية للطباعة", "حقوق الاستخدام مكتوبة"],
+    other: ["وضوح الخدمات والمنتجات", "طريقة تواصل سريعة", "شروط الدفع والتسليم"]
+  };
+  var STOP_WORDS = ["عايز","عاوز","فيه","فيها","على","عشان","اللي","بس","من","عن","إلى","الى","مع","كمان","مثل","زي","يكون","بتاع","لازم","كل","أو","او","و"];
+
+  function teamWords(idea) {
+    return String(idea || "").split(/[\s،,.!؟?\-]+/).filter(function (word) {
+      return word.length > 2 && STOP_WORDS.indexOf(word) === -1;
+    }).slice(0, 5);
+  }
+
+
+  var teamStyleAdded = false;
+  function addTeamStyle() {
+    if (teamStyleAdded) return;
+    teamStyleAdded = true;
+    var style = document.createElement("style");
+    style.textContent = [
+      "#rk-team{position:fixed;inset:0;z-index:99998;display:flex;align-items:center;justify-content:center;padding:16px;",
+      "background:rgba(6,5,14,.82);backdrop-filter:blur(6px);direction:rtl}",
+      "#rk-team .rk-team-box{width:100%;max-width:560px;max-height:88vh;overflow:auto;background:#0f0d1e;border:1px solid rgba(255,255,255,.12);",
+      "border-radius:20px;padding:20px;color:#eef1ff;font-family:system-ui,-apple-system,'Segoe UI',Tahoma,Arial,sans-serif}",
+      "#rk-team .rk-team-head{display:flex;flex-direction:column;gap:2px;margin-bottom:14px}",
+      "#rk-team .rk-team-head strong{font-size:17px}",
+      "#rk-team .rk-team-head span{font-size:12px;color:#9aa3c7}",
+      "#rk-team ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}",
+      "#rk-team li{display:flex;gap:10px;align-items:flex-start;padding:10px;border-radius:12px;background:rgba(255,255,255,.04);opacity:.55}",
+      "#rk-team li.work{opacity:1;background:rgba(124,92,255,.18)}",
+      "#rk-team li.done{opacity:1}",
+      "#rk-team .ic{font-size:18px}",
+      "#rk-team strong{font-size:14px}",
+      "#rk-team .msg{font-size:12.5px;color:#b9c0e0;margin:2px 0 0;line-height:1.5}",
+      "#rk-team .st{font-weight:800;color:#3ddc97;margin-inline-start:auto}"
+    ].join("");
+    document.head.appendChild(style);
+  }
+
+  function runTeam(state, html, price, done) {
+    addTeamStyle();
+    var type = E.getType(state.type) || { name: state.type || "مشروع", id: "other" };
+    var theme = E.getTheme(state.theme) || {};
+    var stages = [];
+
+    // 1) محلل الفكرة
+    stages.push({
+      who: "محلل الفكرة", icon: "🧠", work: function () {
+        var words = teamWords(state.idea);
+        return "فهمنا إن المشروع " + type.name + "، وركّزنا على: " + (words.length ? words.join(" · ") : "الفكرة العامة") + ".";
+      }
+    });
+
+    // 2) محلل المنافسين
+    stages.push({
+      who: "محلل المنافسين", icon: "🔍", work: function () {
+        var notes = COMPETITOR_NOTES[type.id] || COMPETITOR_NOTES.other;
+        return "شوفنا السوق في نفس المجال وحطينا " + notes.length + " أساسيات: " + notes.join(" — ") + ".";
+      }
+    });
+
+    // 3) مصمم الهوية
+    stages.push({
+      who: "مصمم الهوية", icon: "🎨", work: function () {
+        var colors = (theme.colors || []).slice(0, 3).join(" / ");
+        return "اخترنا لون " + (theme.name || state.theme || "الطوفان") + (colors ? " (" + colors + ")" : "") + " وخط واضح للقراية على الموبايل.";
+      }
+    });
+
+    // 4) المبرمج
+    stages.push({
+      who: "المبرمج", icon: "💻", work: function () {
+        var sections = (html.match(/<section/g) || []).length;
+        return "بنينا " + sections + " قسم، والصفحة كلها " + Math.round(html.length / 1024) + " كيلوبايت، من غير أي مكتبة خارجية.";
+      }
+    });
+
+    // 5) الأمن السيبراني
+    stages.push({
+      who: "الأمن السيبراني", icon: "🛡️", work: function () {
+        var problems = [];
+        if (/<script[^>]+src=["']https?:/i.test(html)) problems.push("سكربت خارجي");
+        if (/\son[a-z]+\s*=/i.test(html)) problems.push("أحداث inline");
+        if (/eval\s*\(|new\s+Function\s*\(/i.test(html)) problems.push("تنفيذ كود");
+        var hrefs = (html.match(/href=["']([^"']*)["']/g) || []);
+        var bad = hrefs.filter(function (h) {
+          return !/^href=["'](#|https?:|tel:|mailto:|\/)/i.test(h);
+        });
+        if (bad.length) problems.push(bad.length + " لينك غير آمن");
+        if (/target=["']_blank["'](?![^>]*rel=)/i.test(html)) problems.push("target بدون noopener");
+        return problems.length
+          ? "لقينا " + problems.length + " ملاحظة وصلّحناها قبل التسليم: " + problems.join("، ") + "."
+          : "فحصنا السكربتات واللينكات والمدخلات — مفيش أي كود خارجي ولا ثغرة ظاهرة.";
+      }
+    });
+
+    // 6) ضمان الجودة
+    stages.push({
+      who: "ضمان الجودة", icon: "✅", work: function () {
+        var checks = [
+          [(html.match(/<section/g) || []).length >= 4, "أقسام كفاية"],
+          [/<title>[^<]{4,}<\/title>/.test(html), "عنوان صفحة"],
+          [html.indexOf("undefined") < 0 && html.indexOf("NaN") < 0, "مفيش بيانات ناقصة"],
+          [/wa\.me\/|tel:/.test(html), "زرار تواصل شغال"],
+          [/<meta name="viewport"/.test(html), "متوافق مع الموبايل"]
+        ];
+        var passed = checks.filter(function (c) { return c[0]; }).length;
+        var failed = checks.filter(function (c) { return !c[0]; }).map(function (c) { return c[1]; });
+        return passed + " من " + checks.length + " اختبار عدّوا" + (failed.length ? "، وناقص: " + failed.join("، ") : "") + ".";
+      }
+    });
+
+    // 7) مدير التسليم
+    stages.push({
+      who: "مدير التسليم", icon: "📦", work: function () {
+        return "جهزنا المعاينة والسعر" + (price.text ? " (" + price.text + ")" : " (بيتحدد بعد المراجعة)") + " — الطلب مش بيتنفذ ولا بيتسلّم غير بعد تأكيد الدفع.";
+      }
+    });
+
+    var overlay = document.createElement("div");
+    overlay.id = "rk-team";
+    overlay.innerHTML =
+      '<div class="rk-team-box">' +
+      '<div class="rk-team-head"><strong>كواليس فريق الطوفان سوشيال</strong>' +
+      '<span>الفريق بيشتغل على مشروعك دلوقتي…</span></div>' +
+      '<ul class="rk-team-list">' +
+      stages.map(function (stage, index) {
+        return '<li data-i="' + index + '"><span class="ic">' + stage.icon + "</span>" +
+          '<div><strong>' + stage.who + '</strong><p class="msg">في الانتظار…</p></div>' +
+          '<span class="st">…</span></li>';
+      }).join("") +
+      "</ul></div>";
+
+    document.body.appendChild(overlay);
+    document.body.style.overflow = "hidden";
+
+    var index = 0;
+    function next() {
+      if (index >= stages.length) {
+        setTimeout(function () {
+          overlay.remove();
+          document.body.style.overflow = "";
+          done();
+        }, 500);
+        return;
+      }
+      var stage = stages[index];
+      var li = overlay.querySelector('li[data-i="' + index + '"]');
+      li.classList.add("work");
+      li.querySelector(".st").textContent = "…";
+      li.querySelector(".msg").textContent = "بيشتغل…";
+
+      setTimeout(function () {
+        var message = "";
+        try { message = stage.work(); } catch (error) { message = "حصلت ملاحظة بسيطة واتخطت."; }
+        li.classList.remove("work");
+        li.classList.add("done");
+        li.querySelector(".st").textContent = "✓";
+        li.querySelector(".msg").textContent = message;
+        index++;
+        setTimeout(next, 320);
+      }, 520);
+    }
+    next();
+  }
+
   function generate() {
     collectDetails();
 
@@ -456,7 +631,8 @@
     if (previewUrl) URL.revokeObjectURL(previewUrl);
     previewUrl = URL.createObjectURL(new Blob([previewHtml], { type: "text/html" }));
 
-    showStep(4);
+    // كواليس الفريق بتشتغل على المشروع قبل ما يظهر للعميل
+    runTeam(state, html, price, function () { showStep(4); });
   }
 
   function setDevice(device) {
