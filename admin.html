@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>لوحة إدارة الأدمن — الطوفان سوشيال</title>
+<style>
+:root{--ink:#eef1ff;--muted:#9aa3c7;--line:rgba(255,255,255,.12);--card:rgba(255,255,255,.05);--accent:#7c5cff;--accent2:#2f8cff;--ok:#3ddc97;--warn:#ffcc66;--bad:#ff8b8b}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;color:var(--ink);line-height:1.6;
+background:radial-gradient(circle at 20% 0%,#1b1240,#07060f 55%) fixed}
+a{color:var(--accent2)}
+.wrap{max-width:1080px;margin:0 auto;padding:18px 16px 60px}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+.brand{display:flex;align-items:center;gap:10px}
+.brand img{width:44px;height:44px;border-radius:50%}
+.brand strong{display:block;font-size:16px}
+.brand small{color:var(--muted);font-size:11px;letter-spacing:.12em}
+button{font:inherit;font-weight:800;border:0;border-radius:11px;padding:10px 16px;cursor:pointer}
+.primary{background:linear-gradient(90deg,var(--accent),var(--accent2));color:#fff}
+.ghost{background:rgba(255,255,255,.08);color:var(--ink)}
+.small{padding:7px 11px;font-size:13px;border-radius:9px}
+.ok{background:rgba(61,220,151,.16);color:var(--ok)}
+.warn{background:rgba(255,204,102,.16);color:var(--warn)}
+.danger{background:rgba(255,139,139,.16);color:var(--bad)}
+button:disabled{opacity:.5;cursor:default}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:18px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px}
+.stat span{display:block;color:var(--muted);font-size:12px}
+.stat strong{font-size:24px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.tab{background:rgba(255,255,255,.06);color:var(--muted);padding:9px 14px;border-radius:999px;font-size:14px;font-weight:700;cursor:pointer;border:1px solid transparent}
+.tab.on{background:rgba(124,92,255,.22);color:#fff;border-color:rgba(124,92,255,.5)}
+.panel{display:none}
+.panel.on{display:block}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{padding:10px 8px;text-align:right;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--muted);font-size:12px;font-weight:700}
+td.acts{white-space:nowrap}
+td.acts button{margin:2px}
+.pill{display:inline-block;padding:3px 9px;border-radius:999px;font-size:12px;font-weight:800}
+.pill.pending{background:rgba(255,204,102,.16);color:var(--warn)}
+.pill.paid{background:rgba(47,140,255,.18);color:#8cc2ff}
+.pill.delivered{background:rgba(61,220,151,.16);color:var(--ok)}
+.pill.cancelled{background:rgba(255,139,139,.16);color:var(--bad)}
+.empty{color:var(--muted);padding:18px;text-align:center;font-size:14px}
+.note{color:var(--muted);font-size:13px;margin:0 0 12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px}
+.kv{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.kv div span{display:block;color:var(--muted);font-size:12px}
+#toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#111a2e;border:1px solid var(--line);
+padding:10px 16px;border-radius:12px;font-size:14px;display:none}
+@media(max-width:620px){.kv{grid-template-columns:1fr}table{font-size:13px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="brand">
+      <img src="logo-round-512.png" alt="الطوفان سوشيال">
+      <span><strong>لوحة إدارة الأدمن</strong><small>ALTOFAN SOCIAL</small></span>
+    </div>
+    <div>
+      <a class="btn ghost small" href="index.html" style="text-decoration:none;padding:8px 12px;border-radius:10px">الموقع</a>
+      <button class="ghost small" id="reload">تحديث</button>
+      <button class="ghost small" id="logout">خروج</button>
+    </div>
+  </header>
+
+  <div class="stats" id="stats"></div>
+
+  <div class="tabs">
+    <div class="tab on" data-tab="orders">الطلبات</div>
+    <div class="tab" data-tab="users">العملاء</div>
+    <div class="tab" data-tab="logins">عمليات الدخول</div>
+    <div class="tab" data-tab="settings">إعدادات</div>
+  </div>
+
+  <div class="panel on" id="panel-orders">
+    <p class="note">مفيش أي موقع بيتنشر للعميل غير لما تكون حالة الطلب «مدفوع»، وبعدها بتحط «نشر وتسليم».</p>
+    <div class="card" style="padding:6px 12px"><table id="orders-table"></table></div>
+  </div>
+
+  <div class="panel" id="panel-users">
+    <div class="card" style="padding:6px 12px"><table id="users-table"></table></div>
+  </div>
+
+  <div class="panel" id="panel-logins">
+    <p class="note">آخر 100 عملية دخول — ناجحة وفاشلة.</p>
+    <div class="card" style="padding:6px 12px"><table id="logins-table"></table></div>
+  </div>
+
+  <div class="panel" id="panel-settings">
+    <div class="card"><div class="kv" id="settings-box"></div></div>
+  </div>
+</div>
+<div id="toast"></div>
+
+<script>
+var API = "https://altofan.abderhmnelkyyat.workers.dev";
+var KEY = "altofan_token";
+function token() { try { return localStorage.getItem(KEY) || ""; } catch (e) { return ""; } }
+function $(id) { return document.getElementById(id); }
+function esc(v) {
+  return String(v == null ? "" : v).replace(/&/g, "&amp;").replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+}
+function toast(text) {
+  var t = $("toast"); t.textContent = text; t.style.display = "block";
+  setTimeout(function () { t.style.display = "none"; }, 3500);
+}
+function api(path, options) {
+  options = options || {};
+  var headers = { "content-type": "application/json", authorization: "Bearer " + token() };
+  return fetch(API + path, {
+    method: options.method || "GET", headers: headers,
+    body: options.body ? JSON.stringify(options.body) : undefined
+  }).then(function (r) {
+    if (r.status === 401) { window.location.replace("index.html"); throw new Error("auth"); }
+    return r.json().then(function (d) { return { ok: r.ok, status: r.status, data: d }; });
+  });
+}
+function statusPill(status) {
+  var map = { pending_payment: "في انتظار الدفع", paid: "مدفوع", delivered: "اتسلّم", cancelled: "ملغي" };
+  var cls = { pending_payment: "pending", paid: "paid", delivered: "delivered", cancelled: "cancelled" };
+  return '<span class="pill ' + (cls[status] || "pending") + '">' + (map[status] || status) + "</span>";
+}
+function fmtDate(value) {
+  if (!value) return "";
+  try {
+    return new Date(value).toLocaleString("ar-EG", { day: "2-digit", month: "2-digit", year: "2-digit", hour: "2-digit", minute: "2-digit" });
+  } catch (e) { return value; }
+}
+
+function loadStats() {
+  return api("/api/admin/overview").then(function (x) {
+    if (!x.ok) return;
+    var d = x.data;
+    var cards = [
+      ["العملاء", d.customers],
+      ["طلبات في انتظار الدفع", d.orders.pending_payment],
+      ["طلبات مدفوعة", d.orders.paid],
+      ["مواقع اتسلّمت", d.orders.delivered],
+      ["عمليات دخول النهاردة", d.logins_today]
+    ];
+    $("stats").innerHTML = cards.map(function (c) {
+      return '<div class="stat"><span>' + c[0] + "</span><strong>" + esc(c[1]) + "</strong></div>";
+    }).join("");
+    $("settings-box").innerHTML = [
+      ["إيميل الأدمن", d.admin_email],
+      ["سيرفر الـWorker", d.worker],
+      ["مواقع منشورة", d.sites],
+      ["طلبات مسجّلة", d.orders.pending_payment + d.orders.paid + d.orders.delivered]
+    ].map(function (r) {
+      return "<div><span>" + r[0] + "</span><strong>" + esc(r[1]) + "</strong></div>";
+    }).join("");
+  });
+}
+
+function loadOrders() {
+  return api("/api/admin/orders").then(function (x) {
+    if (!x.ok) return;
+    var rows = x.data.orders || [];
+    if (!rows.length) { $("orders-table").innerHTML = '<tr><td class="empty">مفيش طلبات لسه.</td></tr>'; return; }
+    $("orders-table").innerHTML =
+      "<tr><th>المشروع</th><th>العميل</th><th>النوع</th><th>السعر</th><th>الحالة</th><th>التاريخ</th><th>إجراءات</th></tr>" +
+      rows.map(function (o) {
+        var acts = [];
+        if (o.status === "pending_payment") {
+          acts.push('<button class="small ok" data-act="paid" data-id="' + esc(o.id) + '">تأكيد الدفع</button>');
+          acts.push('<button class="small danger" data-act="cancelled" data-id="' + esc(o.id) + '">إلغاء</button>');
+        }
+        if (o.status === "paid") {
+          acts.push('<button class="small primary" data-act="publish" data-id="' + esc(o.id) + '">نشر وتسليم</button>');
+        }
+        acts.push('<button class="small ghost" data-act="preview" data-id="' + esc(o.id) + '">معاينة</button>');
+        if (o.site_slug) {
+          acts.push('<a class="small ghost" style="text-decoration:none;padding:7px 11px;border-radius:9px" target="_blank" rel="noopener" href="' + API + "/site/" + esc(o.site_slug) + '">اللينك</a>');
+        }
+        return "<tr><td><strong>" + esc(o.project_name) + "</strong></td><td>" + esc(o.client_name || "-") +
+          '<br><small style="color:#9aa3c7">' + esc(o.phone || "") + "</small></td><td>" + esc(o.type || "-") +
+          "</td><td>" + esc(o.price || "-") + "</td><td>" + statusPill(o.status) + "</td><td>" + fmtDate(o.created_at) +
+          '</td><td class="acts">' + acts.join(" ") + "</td></tr>";
+      }).join("");
+  });
+}
+
+function loadUsers() {
+  return api("/api/admin/users").then(function (x) {
+    if (!x.ok) return;
+    var rows = x.data.users || [];
+    if (!rows.length) { $("users-table").innerHTML = '<tr><td class="empty">مفيش عملاء مسجلين لسه.</td></tr>'; return; }
+    $("users-table").innerHTML = "<tr><th>الاسم</th><th>الإيميل</th><th>التليفون</th><th>البلد</th><th>الجنسية</th><th>تاريخ التسجيل</th></tr>" +
+      rows.map(function (u) {
+        return "<tr><td>" + esc(u.name) + "</td><td>" + esc(u.email) + "</td><td>" + esc(u.phone || "-") +
+          "</td><td>" + esc(u.country || "-") + "</td><td>" + esc(u.nationality || "-") + "</td><td>" + fmtDate(u.created_at) + "</td></tr>";
+      }).join("");
+  });
+}
+
+function loadLogins() {
+  return api("/api/admin/logins").then(function (x) {
+    if (!x.ok) return;
+    var rows = x.data.logins || [];
+    if (!rows.length) { $("logins-table").innerHTML = '<tr><td class="empty">مفيش عمليات دخول مسجلة.</td></tr>'; return; }
+    $("logins-table").innerHTML = "<tr><th>الإيميل</th><th>النوع</th><th>النتيجة</th><th>الدولة</th><th>الوقت</th></tr>" +
+      rows.map(function (l) {
+        return "<tr><td>" + esc(l.email) + "</td><td>" + esc(l.role === "admin" ? "أدمن" : (l.role === "unknown" ? "غير معروف" : "عميل")) +
+          "</td><td>" + (l.ok ? '<span class="pill delivered">نجح</span>' : '<span class="pill cancelled">فشل</span>') +
+          "</td><td>" + esc(l.country || "-") + "</td><td>" + fmtDate(l.ts) + "</td></tr>";
+      }).join("");
+  });
+}
+
+function refreshAll() {
+  return Promise.all([loadStats(), loadOrders(), loadUsers(), loadLogins()]).catch(function (e) {
+    if (e.message !== "auth") toast("حصل خطأ في التحميل.");
+  });
+}
+
+document.querySelectorAll(".tab").forEach(function (tab) {
+  tab.addEventListener("click", function () {
+    document.querySelectorAll(".tab").forEach(function (t) { t.classList.remove("on"); });
+    document.querySelectorAll(".panel").forEach(function (p) { p.classList.remove("on"); });
+    tab.classList.add("on");
+    $("panel-" + tab.dataset.tab).classList.add("on");
+  });
+});
+
+document.addEventListener("click", function (event) {
+  var button = event.target.closest("button[data-act]");
+  if (!button) return;
+  var id = button.dataset.id;
+  var act = button.dataset.act;
+
+  if (act === "preview") {
+    api("/api/admin/order/" + encodeURIComponent(id)).then(function (x) {
+      if (!x.ok || !x.data.order || !x.data.order.html) { toast("مفيش ملف للمشروع ده."); return; }
+      var url = URL.createObjectURL(new Blob([x.data.order.html], { type: "text/html" }));
+      window.open(url, "_blank", "noopener");
+    });
+    return;
+  }
+
+  if (act === "publish" && !confirm("متأكد إن الدفع اتأكد؟ هيتنشر لينك للعميل.")) return;
+  if (act === "paid" && !confirm("تأكيد إن الدفع وصل؟ ده بيفتح طريق التسليم.")) return;
+
+  button.disabled = true;
+  var path = act === "publish" ? "/api/admin/order/" + encodeURIComponent(id) + "/publish"
+    : "/api/admin/order/" + encodeURIComponent(id) + "/status";
+  var body = act === "publish" ? {} : { status: act };
+
+  api(path, { method: "POST", body: body }).then(function (x) {
+    if (x.ok && act === "publish") { toast("اتنشر: " + x.data.url); }
+    else if (x.ok) { toast("اتحدث."); }
+    else { toast(x.data.message || "مقدرتش أنفذ."); }
+    refreshAll();
+  }).catch(function () {}).then(function () { button.disabled = false; });
+});
+
+$("reload").addEventListener("click", function () { refreshAll(); toast("اتحدث."); });
+$("logout").addEventListener("click", function () {
+  fetch(API + "/api/auth/logout", { method: "POST", headers: { authorization: "Bearer " + token() } })
+    .catch(function () {}).then(function () {
+      try { localStorage.removeItem(KEY); } catch (e) {}
+      window.location.replace("index.html");
+    });
+});
+
+// لازم يكون أدمن
+fetch(API + "/api/auth/me", { headers: { authorization: "Bearer " + token() } })
+  .then(function (r) { return r.json(); })
+  .then(function (d) {
+    if (!d || !d.user || d.user.role !== "admin") { window.location.replace("index.html"); return; }
+    refreshAll();
+  })
+  .catch(function () { window.location.replace("index.html"); });
+</script>
+</body>
+</html>

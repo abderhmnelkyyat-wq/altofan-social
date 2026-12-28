@@ -426,6 +426,25 @@
     $("rk-send").href = E.orderHref(state);
     $("rk-sent").hidden = true;
 
+    // الطلب بيتسجّل عندنا كمسودة — مفيش أي حاجة بتتنشر غير بعد تأكيد الدفع
+    try {
+      fetch("https://altofan.abderhmnelkyyat.workers.dev/api/orders", {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({
+          projectName: state.name,
+          clientName: state.clientName,
+          phone: state.phone,
+          idea: state.idea,
+          type: state.type,
+          price: price.text || "",
+          html: html
+        })
+      }).then(function (r) { return r.json(); }).then(function (data) {
+        window.__altofanOrderId = data && data.id ? data.id : "";
+      }).catch(function () {});
+    } catch (e) {}
+
     if (previewUrl) URL.revokeObjectURL(previewUrl);
     previewUrl = URL.createObjectURL(new Blob([previewHtml], { type: "text/html" }));
 

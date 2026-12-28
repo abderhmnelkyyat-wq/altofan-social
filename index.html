@@ -2,6 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
   <script>document.documentElement.className += " js";</script>
+  <script src="gate.js"></script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
@@ -1606,8 +1607,23 @@
 
     <form id="auth-form" novalidate>
       <div class="form-group" id="auth-name-group" hidden>
-        <label for="auth-name">الاسم</label>
-        <input id="auth-name" type="text" autocomplete="name" placeholder="اسمك">
+        <label for="auth-name">الاسم الكامل</label>
+        <input id="auth-name" type="text" autocomplete="name" placeholder="اسمك بالكامل">
+      </div>
+
+      <div class="form-group" id="auth-phone-group" hidden>
+        <label for="auth-phone">رقم التليفون</label>
+        <input id="auth-phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="01xxxxxxxxx">
+      </div>
+
+      <div class="form-group" id="auth-country-group" hidden>
+        <label for="auth-country">البلد</label>
+        <select id="auth-country"><option value="">اختار البلد</option><option value="مصر">مصر</option><option value="السعودية">السعودية</option><option value="الإمارات">الإمارات</option><option value="الكويت">الكويت</option><option value="قطر">قطر</option><option value="البحرين">البحرين</option><option value="عمان">عمان</option><option value="الأردن">الأردن</option><option value="لبنان">لبنان</option><option value="سوريا">سوريا</option><option value="العراق">العراق</option><option value="فلسطين">فلسطين</option><option value="اليمن">اليمن</option><option value="السودان">السودان</option><option value="ليبيا">ليبيا</option><option value="تونس">تونس</option><option value="الجزائر">الجزائر</option><option value="المغرب">المغرب</option><option value="موريتانيا">موريتانيا</option><option value="الصومال">الصومال</option><option value="جيبوتي">جيبوتي</option><option value="دولة أخرى">دولة أخرى</option></select>
+      </div>
+
+      <div class="form-group" id="auth-nationality-group" hidden>
+        <label for="auth-nationality">الجنسية</label>
+        <select id="auth-nationality"><option value="">اختار الجنسية</option><option value="مصري">مصري</option><option value="سعودي">سعودي</option><option value="إماراتي">إماراتي</option><option value="كويتي">كويتي</option><option value="قطري">قطري</option><option value="بحريني">بحريني</option><option value="عماني">عماني</option><option value="أردني">أردني</option><option value="لبناني">لبناني</option><option value="سوري">سوري</option><option value="عراقي">عراقي</option><option value="فلسطيني">فلسطيني</option><option value="يمني">يمني</option><option value="سوداني">سوداني</option><option value="ليبي">ليبي</option><option value="تونسي">تونسي</option><option value="جزائري">جزائري</option><option value="مغربي">مغربي</option><option value="موريتاني">موريتاني</option><option value="صومالي">صومالي</option><option value="جيبوتي">جيبوتي</option><option value="جنسية أخرى">جنسية أخرى</option></select>
       </div>
 
       <div class="form-group">

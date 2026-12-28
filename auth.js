@@ -22,6 +22,10 @@
         : "ادخل ببريدك وكلمة المرور.";
     $("auth-submit").textContent = mode === "signup" ? "أنشئ الحساب" : "دخول";
     $("auth-name-group").hidden = mode !== "signup";
+    ["auth-phone-group", "auth-country-group", "auth-nationality-group"].forEach(function (id) {
+      const group = $(id);
+      if (group) group.hidden = mode !== "signup";
+    });
     $("auth-switch").textContent =
       mode === "signup" ? "عندك حساب؟ سجّل الدخول" : "معندكش حساب؟ اعمل حساب";
     $("auth-password").autocomplete =
@@ -48,7 +52,7 @@
 
     link = document.createElement("a");
     link.id = "altofan-admin-link";
-    link.href = ALTOFAN_API.base + "/admin";
+    link.href = "admin.html";
     link.target = "_blank";
     link.rel = "noopener";
     link.textContent = "لوحة التحكم";
@@ -99,6 +103,7 @@
     if (result.status === 401) {
       altofanSetToken("");
       renderUser(null);
+      if (window.altGateLock) window.altGateLock();
       return;
     }
     renderUser(null);
@@ -110,6 +115,9 @@
     const email = $("auth-email").value.trim();
     const password = $("auth-password").value;
     const fullName = $("auth-name").value.trim();
+    const phone = $("auth-phone") ? $("auth-phone").value.trim() : "";
+    const country = $("auth-country") ? $("auth-country").value : "";
+    const nationality = $("auth-nationality") ? $("auth-nationality").value : "";
     const errorBox = $("auth-error");
     const submit = $("auth-submit");
 
@@ -126,9 +134,22 @@
       return;
     }
 
-    if (mode === "signup" && fullName.length < 2) {
-      errorBox.textContent = "اكتب اسمك.";
-      return;
+    if (mode === "signup") {
+      if (fullName.length < 3 || /^[0-9\s]+$/.test(fullName)) {
+        errorBox.textContent = "اكتب الاسم الكامل (3 حروف على الأقل، من غير أرقام).";
+        return;
+      }
+      const digits = phone.replace(/[^0-9]/g, "");
+      if (digits.length < 8 || digits.length > 15) {
+        errorBox.textContent = "اكتب رقم موبايل صح.";
+        return;
+      }
+      if (!country) { errorBox.textContent = "اختار البلد."; return; }
+      if (!nationality) { errorBox.textContent = "اختار الجنسية."; return; }
+      if (password.length < 8 || !/[A-Za-z\u0621-\u064A]/.test(password) || !/[0-9]/.test(password)) {
+        errorBox.textContent = "كلمة المرور 8 حروف على الأقل وفيها حرف ورقم.";
+        return;
+      }
     }
 
     submit.disabled = true;
@@ -137,7 +158,7 @@
     const path = mode === "signup" ? "/api/auth/signup" : "/api/auth/login";
     const body =
       mode === "signup"
-        ? { name: fullName, email, password }
+        ? { name: fullName, email, password, phone, country, nationality }
         : { email, password };
 
     const result = await altofanApi(path, { method: "POST", body });
