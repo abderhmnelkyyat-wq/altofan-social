@@ -442,6 +442,14 @@
         })
       }).then(function (r) { return r.json(); }).then(function (data) {
         window.__altofanOrderId = data && data.id ? data.id : "";
+        // كود الطلب بيتحط في رسالة الواتساب عشان الإدارة تلاقيه بسهولة
+        if (window.__altofanOrderId) {
+          var code = String(window.__altofanOrderId).slice(0, 8).toUpperCase();
+          var href = $("rk-send").href;
+          if (href && href.indexOf("altcode=") < 0) {
+            $("rk-send").href = href + encodeURIComponent("\n\nكود الطلب: " + code);
+          }
+        }
       }).catch(function () {});
     } catch (e) {}
 

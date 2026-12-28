@@ -74,6 +74,7 @@ padding:10px 16px;border-radius:12px;font-size:14px;display:none}
     <div class="tab on" data-tab="orders">الطلبات</div>
     <div class="tab" data-tab="users">العملاء</div>
     <div class="tab" data-tab="logins">عمليات الدخول</div>
+    <div class="tab" data-tab="ticker">شريط الإعلانات</div>
     <div class="tab" data-tab="settings">إعدادات</div>
   </div>
 
@@ -89,6 +90,19 @@ padding:10px 16px;border-radius:12px;font-size:14px;display:none}
   <div class="panel" id="panel-logins">
     <p class="note">آخر 100 عملية دخول — ناجحة وفاشلة.</p>
     <div class="card" style="padding:6px 12px"><table id="logins-table"></table></div>
+  </div>
+
+  <div class="panel" id="panel-ticker">
+    <p class="note">اكتب كل جملة في سطر. النص ده هو اللي بيتحرك فوق الصفحة، وبيتغيّر على الموقع فورًا بعد الحفظ.</p>
+    <div class="card">
+      <label style="display:block;font-size:13px;font-weight:700;margin-bottom:6px">سطور الشريط</label>
+      <textarea id="ticker-items" style="width:100%;min-height:150px;padding:12px;border-radius:12px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.06);color:#eef1ff;font:inherit"></textarea>
+      <div style="display:flex;gap:12px;align-items:center;margin-top:12px;flex-wrap:wrap">
+        <label style="font-size:13px">سرعة الحركة (ثانية) <input id="ticker-seconds" type="number" min="8" max="120" style="width:80px;padding:8px;border-radius:10px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.06);color:#eef1ff"></label>
+        <label style="font-size:13px"><input id="ticker-enabled" type="checkbox" checked> الشريط شغال</label>
+        <button class="primary small" id="ticker-save">حفظ الشريط</button>
+      </div>
+    </div>
   </div>
 
   <div class="panel" id="panel-settings">
@@ -164,7 +178,7 @@ function loadOrders() {
     var rows = x.data.orders || [];
     if (!rows.length) { $("orders-table").innerHTML = '<tr><td class="empty">مفيش طلبات لسه.</td></tr>'; return; }
     $("orders-table").innerHTML =
-      "<tr><th>المشروع</th><th>العميل</th><th>النوع</th><th>السعر</th><th>الحالة</th><th>التاريخ</th><th>إجراءات</th></tr>" +
+      "<tr><th>كود الطلب</th><th>المشروع</th><th>العميل</th><th>النوع</th><th>السعر</th><th>الحالة</th><th>التاريخ</th><th>إجراءات</th></tr>" +
       rows.map(function (o) {
         var acts = [];
         if (o.status === "pending_payment") {
@@ -178,7 +192,7 @@ function loadOrders() {
         if (o.site_slug) {
           acts.push('<a class="small ghost" style="text-decoration:none;padding:7px 11px;border-radius:9px" target="_blank" rel="noopener" href="' + API + "/site/" + esc(o.site_slug) + '">اللينك</a>');
         }
-        return "<tr><td><strong>" + esc(o.project_name) + "</strong></td><td>" + esc(o.client_name || "-") +
+        return "<tr><td><code style=\"font-size:12px\">" + esc(String(o.id).slice(0, 8).toUpperCase()) + "</code></td><td><strong>" + esc(o.project_name) + "</strong></td><td>" + esc(o.client_name || "-") +
           '<br><small style="color:#9aa3c7">' + esc(o.phone || "") + "</small></td><td>" + esc(o.type || "-") +
           "</td><td>" + esc(o.price || "-") + "</td><td>" + statusPill(o.status) + "</td><td>" + fmtDate(o.created_at) +
           '</td><td class="acts">' + acts.join(" ") + "</td></tr>";
@@ -213,8 +227,30 @@ function loadLogins() {
   });
 }
 
+function loadTicker() {
+  return api("/api/settings").then(function (x) {
+    if (!x.ok || !x.data.ticker) return;
+    $("ticker-items").value = (x.data.ticker.items || []).join("\n");
+    $("ticker-seconds").value = x.data.ticker.seconds || 28;
+    $("ticker-enabled").checked = x.data.ticker.enabled !== false;
+  });
+}
+
+$("ticker-save").addEventListener("click", function () {
+  var button = this;
+  button.disabled = true;
+  var items = $("ticker-items").value.split("\n").map(function (t) { return t.trim(); }).filter(Boolean);
+  if (!items.length) { toast("اكتب سطر واحد على الأقل."); button.disabled = false; return; }
+  api("/api/admin/settings", { method: "POST", body: { ticker: { items: items, seconds: Number($("ticker-seconds").value) || 28, enabled: $("ticker-enabled").checked } } })
+    .then(function (x) {
+      toast(x.ok ? "اتحفظ — الشريط اتحدث على الموقع." : (x.data.message || "مقدرتش أحفظ."));
+    })
+    .catch(function () {})
+    .then(function () { button.disabled = false; });
+});
+
 function refreshAll() {
-  return Promise.all([loadStats(), loadOrders(), loadUsers(), loadLogins()]).catch(function (e) {
+  return Promise.all([loadStats(), loadOrders(), loadUsers(), loadLogins(), loadTicker()]).catch(function (e) {
     if (e.message !== "auth") toast("حصل خطأ في التحميل.");
   });
 }
