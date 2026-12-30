@@ -1,0 +1,232 @@
+{
+ "book": "حصن المسلم — سعيد بن علي بن وهف القحطاني",
+ "note": "تصحيحات عنوانات الأبواب بعد مقارنة أربع نسخ رقمية مستقلة.",
+ "fixes": [
+  {
+   "before": "ما يقول إذا وضع الثوب",
+   "after": "ما يقول إذا وضع ثوبه",
+   "supporting": [
+    "shamela",
+    "alsunniah",
+    "efatwa",
+    "islamiaat"
+   ]
+  },
+  {
+   "before": "الذكر عند الدخول المنزل",
+   "after": "الذكر عند دخول المنزل",
+   "supporting": [
+    "shamela",
+    "alsunniah",
+    "efatwa",
+    "islamiaat"
+   ]
+  },
+  {
+   "before": "الدعاء بعد التشهد الأخير وقبل السلام",
+   "after": "الدعاء بعد التشهد الأخير قبل السلام",
+   "supporting": [
+    "shamela",
+    "alsunniah",
+    "efatwa",
+    "islamiaat"
+   ]
+  },
+  {
+   "before": "دعاء القلق والفزع في النوم ومن بلي بالوحشة",
+   "after": "دعاء الفزع في النوم ومن بلي بالوحشة",
+   "supporting": [
+    "shamela",
+    "alsunniah",
+    "efatwa",
+    "islamiaat"
+   ]
+  },
+  {
+   "before": "دعاء من أصابه شك في الإيمان",
+   "after": "دعاء من أصابه وسوسة في الإيمان",
+   "supporting": [
+    "shamela",
+    "alsunniah",
+    "efatwa",
+    "islamiaat"
+   ]
+  },
+  {
+   "before": "الدعاء قضاء الدين",
+   "after": "دعاء قضاء الدين",
+   "supporting": [
+    "shamela",
+    "alsunniah",
+    "efatwa",
+    "islamiaat"
+   ]
+  },
+  {
+   "before": "الدعاء حينما يقع مالا يرضاه أو غلب على أمره",
+   "after": "الدعاء حينما يقع ما لا يرضاه أو غلب على أمره",
+   "supporting": [
+    "shamela",
+    "alsunniah",
+    "efatwa",
+    "islamiaat"
+   ]
+  },
+  {
+   "before": "الدعاء إذا نزل المطر",
+   "after": "الدعاء إذا رأى المطر",
+   "supporting": [
+    "shamela",
+    "alsunniah",
+    "efatwa"
+   ]
+  },
+  {
+   "before": "الدعاء لمن سقاه أو إذا أراد ذلك",
+   "after": "التعريض بالدعاء لطلب الطعام أو الشراب",
+   "supporting": [
+    "shamela",
+    "alsunniah",
+    "efatwa",
+    "islamiaat"
+   ]
+  },
+  {
+   "before": "دعاء المتزوج لنفسه ودعاء شراء الدابة",
+   "after": "دعاء المتزوج وشراء الدابة",
+   "supporting": [
+    "shamela",
+    "alsunniah",
+    "efatwa",
+    "islamiaat"
+   ]
+  },
+  {
+   "before": "كفارة المجلس ومايختم به المجالس",
+   "after": "كفارة المجلس",
+   "supporting": [
+    "shamela",
+    "alsunniah",
+    "efatwa",
+    "islamiaat"
+   ]
+  },
+  {
+   "before": "ما يعصم به من الدجال",
+   "after": "ما يعصم الله به من الدجال",
+   "supporting": [
+    "shamela",
+    "alsunniah",
+    "efatwa",
+    "islamiaat"
+   ]
+  },
+  {
+   "before": "دعاء ركوب الدابة",
+   "after": "دعاء الركوب",
+   "supporting": [
+    "shamela",
+    "alsunniah",
+    "efatwa",
+    "islamiaat"
+   ]
+  },
+  {
+   "before": "ما يقول ويفعل من أتاه أمر يسره أو يكرهه",
+   "after": "ما يقول من أتاه أمر يسره أو يكرهه",
+   "supporting": [
+    "shamela",
+    "alsunniah",
+    "efatwa",
+    "islamiaat"
+   ]
+  },
+  {
+   "before": "دعاء صياح الديك ونهيق الحمار",
+   "after": "الدعاء عند سماع صياح الديك ونهيق الحمار",
+   "supporting": [
+    "shamela",
+    "alsunniah",
+    "efatwa",
+    "islamiaat"
+   ]
+  },
+  {
+   "before": "دعاء نباح الكلاب بالليل",
+   "after": "الدعاء عند سماع نباح الكلاب بالليل",
+   "supporting": [
+    "shamela",
+    "alsunniah",
+    "efatwa"
+   ]
+  },
+  {
+   "before": "التكبيرة إذا أتي الركن الأسود",
+   "after": "التكبير إذا أتى الحجر الأسود",
+   "supporting": [
+    "shamela",
+    "alsunniah",
+    "efatwa"
+   ]
+  },
+  {
+   "before": "التكبيرة عند رمي الجمار مع كل حصاة",
+   "after": "التكبير عند رمي الجمار مع كل حصاة",
+   "supporting": [
+    "shamela",
+    "alsunniah",
+    "efatwa",
+    "islamiaat"
+   ]
+  },
+  {
+   "before": "ما يقول عند التعجب والأمر السار",
+   "after": "دعاء التعجب والأمر السار",
+   "supporting": [
+    "shamela",
+    "alsunniah",
+    "efatwa",
+    "islamiaat"
+   ]
+  },
+  {
+   "before": "ما يقول من أحس وجعاً في جسده",
+   "after": "ما يفعل ويقول من أحس وجعاً في جسده",
+   "supporting": [
+    "shamela",
+    "alsunniah",
+    "efatwa"
+   ]
+  },
+  {
+   "before": "فضل التسبيح والتحميد ، والتهليل ، والتكبير",
+   "after": "فضل التسبيح والتحميد، والتهليل، والتكبير",
+   "supporting": [
+    "shamela",
+    "alsunniah",
+    "efatwa",
+    "islamiaat"
+   ]
+  },
+  {
+   "before": "كيف كان النبي صلى الله عليه وسلم يسبح ؟",
+   "after": "كيف كان النبي صلى الله عليه وسلم يسبح؟",
+   "supporting": [
+    "shamela",
+    "alsunniah",
+    "efatwa",
+    "islamiaat"
+   ]
+  },
+  {
+   "before": "ما يقالُ للكافر إذا عطس فحمد الله",
+   "after": "ما يقال للكافر إذا عطس فحمد الله",
+   "supporting": [
+    "shamela",
+    "alsunniah",
+    "efatwa",
+    "islamiaat"
+   ]
+  }
+ ]
+}
